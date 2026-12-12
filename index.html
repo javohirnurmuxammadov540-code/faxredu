@@ -648,7 +648,7 @@ html #fw{left:8px;right:8px;width:auto;height:62vh;bottom:96px;min-width:0;resiz
 </nav></div></header>
 
 <main id="top">
-<div class="wrap hero"><span class="pill">100 ta shablon · PDF · SVG · chop etish</span>
+<div class="wrap hero"><span class="pill">150 ta shablon · PDF · SVG · chop etish</span>
 <h1>Har bir yutuq <span>munosib</span> hujjatga loyiq</h1>
 <p>Maktab, oʻquv markazi va jamoalar uchun sertifikat, diplom va faxriy yorliqlar, oʻquvchilar uchun kitoblar va audio kitoblar. Pastdan boʻlimni tanlang.</p>
 <button class="btn" data-open="cert"><svg class="i"><use href="#dl"/></svg>Sertifikat yaratish</button> <button class="btn o" data-open="kitob"><svg class="i"><use href="#op"/></svg>Kitoblarni koʻrish</button></div>
@@ -660,7 +660,7 @@ html #fw{left:8px;right:8px;width:auto;height:62vh;bottom:96px;min-width:0;resiz
     <g class="fl d2"><rect x="68" y="28" width="104" height="74" rx="5" fill="#f4faf6" stroke="#1f7a56" stroke-width="3"/><rect x="88" y="48" width="64" height="6" fill="#1f7a56" opacity=".7"/><rect x="96" y="62" width="48" height="4" fill="#1f7a56" opacity=".4"/><rect x="100" y="72" width="40" height="4" fill="#1f7a56" opacity=".3"/>
     <g class="spn"><circle cx="120" cy="92" r="11" fill="#d9b365"/><path d="M120 83l2.5 5.5 6 .7-4.4 4 1.2 5.8-5.3-3-5.3 3 1.2-5.8-4.4-4 6-.7z" fill="#fffaf0"/></g></g>
     <path class="tw" d="M30 20l2 5 5 2-5 2-2 5-2-5-5-2 5-2z" fill="#d9b365"/><path class="tw" style="animation-delay:-.9s" d="M210 24l1.6 4 4 1.6-4 1.6-1.6 4-1.6-4-4-1.6 4-1.6z" fill="#d9b365"/></svg>
-    <h3>Sertifikatlar</h3><p>100 ta tayyor shablon. Tanlang, toʻldiring, yuklab oling.</p><span class="go">Ochish <svg class="i"><use href="#ar"/></svg></span></button>
+    <h3>Sertifikatlar</h3><p>150 ta tayyor shablon. Tanlang, toʻldiring, yuklab oling.</p><span class="go">Ochish <svg class="i"><use href="#ar"/></svg></span></button>
 
   <button class="pc" data-open="kitob" style="--c:#2f6f6a"><svg class="art" viewBox="0 0 240 150" aria-hidden="true">
     <rect x="20" y="124" width="200" height="6" rx="3" fill="#7b7468" opacity=".4"/>
@@ -826,9 +826,68 @@ const BGL=(t,a,b)=>{const k=t/10|0,i='p'+t,pt=(w,h,c)=>`<defs><pattern id="${i}"
  return ['',pt(24,24,`<circle cx="12" cy="12" r="2" fill="${a}" opacity=".18"/>`),pt(20,20,`<path d="M0 20L20 0" stroke="${a}" opacity=".12" stroke-width="2"/>`),pt(40,40,`<path d="M40 0H0V40" fill="none" stroke="${a}" opacity=".12"/>`),pt(60,24,`<path d="M0 12Q15 0 30 12T60 12" fill="none" stroke="${b}" opacity=".35" stroke-width="2"/>`),[1,2,3,4,5,6].map(r=>`<circle cx="561" cy="397" r="${r*95}" fill="none" stroke="${a}" opacity=".09" stroke-width="6"/>`).join(''),pt(50,44,`<path d="M0 44L25 0L50 44z" fill="none" stroke="${a}" opacity=".12"/>`),Array.from({length:36},(_,j)=>`<path d="M561 397L${(561+900*Math.cos(j*Math.PI/18)).toFixed(0)} ${(397+900*Math.sin(j*Math.PI/18)).toFixed(0)}" stroke="${b}" opacity=".16" stroke-width="${j%2?2:6}"/>`).join(''),`<circle cx="0" cy="0" r="330" fill="${b}" opacity=".25"/><circle cx="${W}" cy="${H}" r="330" fill="${b}" opacity=".25"/>`,`<path transform="translate(561 397) scale(11)" d="M0-30l8.8 18 19.8 2.9-14.3 13.9 3.4 19.7L0 16l-17.7 9.5 3.4-19.7L-28.6-9l19.8-2.9z" fill="${a}" opacity=".07"/>`][k]};
 const esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const wrap=(t,n)=>{const o=[];let l='';t.split(/\s+/).filter(Boolean).forEach(w=>{if((l+' '+w).trim().length>n){o.push(l);l=w}else l=(l+' '+w).trim()});if(l)o.push(l);return o.slice(0,4)};
+/* ---- 50 ta yangi, har biri alohida dizayn ---- */
+const NEWC=(()=>{
+const C=(x,y,r,f,o='')=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${f}" ${o}/>`,Q=(x,y,w,h,f,o='')=>R(x,y,w,h,`fill="${f}" ${o}`),D=(d,f,o='')=>`<path d="${d}" fill="${f}" ${o}/>`,L=(d,s,w,o='')=>D(d,'none',`stroke="${s}" stroke-width="${w}" ${o}`),n=(k,f)=>Array.from({length:k},(_,i)=>f(i)).join(''),B=(m,s,w,o='')=>Q(m,m,W-2*m,H-2*m,'none',`stroke="${s}" stroke-width="${w}" ${o}`),
+K=[[0,0,1,1],[W,0,-1,1],[0,H,1,-1],[W,H,-1,-1]],corner=s=>K.map(([x,y,i,j])=>`<g transform="translate(${x} ${y}) scale(${i} ${j})">${s}</g>`).join(''),
+star=(x,y,r,f,p=5,q=.45)=>D('M'+Array.from({length:p*2},(_,i)=>{const h=i%2?r*q:r,t=Math.PI*i/p-Math.PI/2;return(x+h*Math.cos(t)).toFixed(1)+' '+(y+h*Math.sin(t)).toFixed(1)}).join('L')+'Z',f),
+leaf=(x,y,g,f)=>`<ellipse cx="${x}" cy="${y}" rx="22" ry="8" fill="${f}" transform="rotate(${g} ${x} ${y})"/>`;
+return[
+(a,b)=>corner(D('M0 0H260L0 260Z',a)+D('M0 0H180L0 180Z',b))+B(60,a,2),
+(a,b)=>n(9,i=>C(0,H/2,60+i*22,'none',`stroke="${i%2?a:b}" stroke-width="7" opacity=".5"`))+B(30,a,3),
+(a,b)=>n(29,i=>D(`M${i*40} 0l20 45 20-45z`,i%2?a:b)+D(`M${i*40} ${H}l20-45 20 45z`,i%2?b:a)),
+(a,b)=>n(23,i=>C(25+i*49,30,13,i%2?a:b)+C(25+i*49,H-30,13,i%2?b:a))+B(55,a,2),
+(a,b)=>L(`M40 190V40H190M${W-190} 40H${W-40}V190M40 ${H-190}V${H-40}H190M${W-190} ${H-40}H${W-40}V${H-190}`,a,14)+B(68,b,2),
+(a,b)=>corner(n(5,i=>L(`M0 ${60+i*34}Q${60+i*34} ${60+i*34} ${60+i*34} 0`,i%2?b:a,8))),
+(a,b)=>n(11,i=>leaf(45+(i%2)*22,90+i*62,i%2?40:-40,i%3?a:b)+leaf(W-45-(i%2)*22,90+i*62,i%2?-40:40,i%3?a:b))+L(`M55 60V${H-60}M${W-55} 60V${H-60}`,a,3),
+(a,b,g)=>Q(0,0,W,H,a)+Q(45,45,W-90,H-90,g,'rx="26"')+B(62,b,3,'rx="14"'),
+(a,b)=>n(40,i=>star((i*277)%W,i%2?25+(i*13)%90:H-25-(i*17)%80,8+i%4*4,i%3?a:b)),
+(a,b)=>D(`M0 0H${W}V60Q561 150 0 60Z`,a)+D(`M0 ${H}H${W}V${H-40}Q561 ${H-130} 0 ${H-40}Z`,b),
+(a,b)=>n(8,i=>L(`M${-200+i*34} 0l260 ${H}`,i%2?a:b,12,'opacity=".25"'))+B(40,a,5),
+(a,b)=>B(34,a,2)+B(46,a,8)+B(60,a,2)+corner(C(46,46,26,b)+C(46,46,12,a)),
+(a,b)=>n(27,i=>Q(12+i*41,12,28,28,i%2?a:b,'rx="5"')+Q(12+i*41,H-40,28,28,i%2?b:a,'rx="5"'))+n(17,i=>Q(12,53+i*41,28,28,i%2?a:b,'rx="5"')+Q(W-40,53+i*41,28,28,i%2?b:a,'rx="5"')),
+(a,b)=>corner(n(9,i=>L(`M0 0L${(300*Math.cos(i*Math.PI/16)).toFixed(0)} ${(300*Math.sin(i*Math.PI/16)).toFixed(0)}`,i%2?a:b,5,'opacity=".55"')))+B(50,a,2),
+(a,b)=>n(4,k=>L(`M0 ${28+k*16}`+n(12,i=>`q25 -22 50 0t50 0`),k%2?a:b,4)+L(`M0 ${H-76+k*16}`+n(12,i=>`q25 -22 50 0t50 0`),k%2?b:a,4)),
+(a,b)=>L(`M110 ${H-30}V250Q110 40 561 30Q1012 40 1012 250V${H-30}Z`,a,8)+L(`M130 ${H-48}V255Q130 62 561 50Q992 62 992 255V${H-48}Z`,b,3),
+(a,b)=>corner(n(30,i=>C(20+(i%6)*30,20+(i/6|0)*30,Math.max(1,10-(i%6)-(i/6|0)),a)))+B(70,b,2,'stroke-dasharray="3 8"'),
+(a,b)=>Q(0,0,W,24,a)+Q(0,24,W,12,b)+Q(0,H-36,W,12,b)+Q(0,H-24,W,24,a)+Q(24,36,12,H-72,a)+Q(W-36,36,12,H-72,a),
+(a,b)=>corner(n(6,i=>`<ellipse cx="70" cy="70" rx="56" ry="18" fill="none" stroke="${i%2?a:b}" stroke-width="3" transform="rotate(${i*30} 70 70)"/>`)+C(70,70,12,a))+B(34,a,1.5),
+(a,b)=>n(20,i=>Q(30+i*54,28,30,30,'none',`stroke="${a}" stroke-width="4" transform="rotate(45 ${45+i*54} 43)"`)+Q(30+i*54,H-58,30,30,b,`transform="rotate(45 ${45+i*54} ${H-43})"`)),
+(a,b)=>n(70,i=>Q((i*173)%W,i%2?(i*29)%110:H-(i*31)%90,14,7,[a,b,'#f59e0b','#ec4899'][i%4],`transform="rotate(${i*47} ${(i*173)%W} ${i%2?(i*29)%110:H-(i*31)%90})"`)),
+(a,b)=>D('M561 8l90 62H471z',a)+D(`M0 ${H}L190 ${H-130}L330 ${H-30}L450 ${H}Z`,b,'opacity=".7"')+D(`M${W} ${H}L${W-190} ${H-130}L${W-330} ${H-30}L${W-450} ${H}Z`,a,'opacity=".7"')+B(36,a,3),
+(a,b)=>corner(L('M25 220V25H220M45 180V45H180M65 140V65H140M25 25L65 65',a,4)+Q(80,80,18,18,b)),
+(a,b)=>D(`M0 0H210C120 160 250 420 90 ${H}H0Z`,a)+L(`M235 0C145 160 275 420 115 ${H}`,b,10),
+(a,b)=>D(`M${W} 0H${W-210}C${W-120} 160 ${W-250} 420 ${W-90} ${H}H${W}Z`,a)+L(`M${W-235} 0C${W-145} 160 ${W-275} 420 ${W-115} ${H}`,b,10),
+(a,b)=>n(30,i=>L(`M${20+i*37} 20v${i%3?26:48}M${20+i*37} ${H-20}v-${i%3?26:48}`,i%2?a:b,9,'stroke-linecap="round"')),
+(a,b)=>n(3,i=>B(30+i*18,i%2?b:a,4,`rx="${80-i*18}"`)),
+(a,b)=>corner(D('M0 0Q190 10 150 90Q90 70 70 150Q10 190 0 0Z',a,'opacity=".85"')+D('M0 0Q110 10 90 60Q40 50 30 110Q0 100 0 0Z',b)),
+(a,b)=>n(16,i=>C(70+i*65.5,45,24,'none',`stroke="${i%2?a:b}" stroke-width="5"`)+C(70+i*65.5,H-45,24,'none',`stroke="${i%2?b:a}" stroke-width="5"`)),
+(a,b)=>Q(0,0,W,120,a,'opacity=".12"')+Q(0,120,W,5,a)+D('M90 0h80v150l-40-30-40 30z',b)+star(130,62,26,a)+B(24,a,2),
+(a,b)=>n(12,i=>{const t=i*Math.PI/6;return star(561+505*Math.cos(t),397+345*Math.sin(t),i%2?14:24,i%2?b:a,4,.3)})+`<ellipse cx="561" cy="397" rx="535" ry="374" fill="none" stroke="${a}" stroke-width="3"/>`,
+(a,b)=>B(30,a,22,'stroke-dasharray="40 14"')+B(56,b,4),
+(a,b)=>corner(n(4,i=>C(0,0,200-i*45,i%2?b:a,'opacity=".8"'))),
+(a,b)=>L(`M36 36`+n(21,i=>`h25v22h25v-22`),a,4)+L(`M36 ${H-36}`+n(21,i=>`h25v-22h25v22`),a,4)+B(78,b,2),
+(a,b)=>n(14,i=>D(`M0 ${i*57}l55 28.5-55 28.5z`,i%2?a:b)+D(`M${W} ${i*57}l-55 28.5 55 28.5z`,i%2?b:a)),
+(a,b)=>L(`M50 ${H-60}Q20 380 110 90M${W-50} ${H-60}Q${W-20} 380 ${W-110} 90`,a,5)+n(12,i=>{const y=120+i*52,x=88-44*Math.sin(Math.PI*(i+1)/14);return leaf(x-18,y,35,b)+leaf(x+18,y,-35,a)+leaf(W-x+18,y,-35,b)+leaf(W-x-18,y,35,a)}),
+(a,b)=>D(`M0 0H${W}V36L561 100 0 36Z`,a)+D(`M0 ${H}H${W}V${H-36}L561 ${H-70} 0 ${H-36}Z`,a)+L(`M0 52L561 116 ${W} 52`,b,5),
+(a,b)=>n(5,i=>Q(20+i*16,20+i*16,W-40-i*32,H-40-i*32,'none',`stroke="${i%2?b:a}" stroke-width="${6-i}" rx="${i*10}"`)),
+(a,b)=>corner(n(3,i=>Q(30+i*40,30,32,32,i%2?b:a)+Q(30,70+i*40,32,32,i%2?a:b))+Q(70,70,32,32,b)),
+(a,b)=>n(5,i=>L(`M${-40+i*26} 140Q120 ${20+i*18} 320 ${-30+i*14}M${W+40-i*26} ${H-140}Q${W-120} ${H-20-i*18} ${W-320} ${H+30-i*14}`,i%2?a:b,9,'stroke-linecap="round"')),
+(a,b)=>n(18,i=>star(40+i*61,42,20,i%2?a:b,8,.6)+star(40+i*61,H-42,20,i%2?b:a,8,.6)),
+(a,b)=>Q(0,0,150,H,a,'opacity=".92"')+n(7,i=>star(75,80+i*105,30,b,6,.5))+B(14,b,2),
+(a,b)=>Q(W-150,0,150,H,a,'opacity=".92"')+n(7,i=>C(W-75,80+i*105,36,'none',`stroke="${b}" stroke-width="6"`)+C(W-75,80+i*105,12,b))+B(14,b,2),
+(a,b)=>corner(D('M20 20h190q-50 14-70 46-40-20-74 14-34 34-14 74-32 20-32 70z',a)+C(122,122,16,b))+B(12,a,3),
+(a,b)=>n(24,i=>D(`M${i*48} 0h48v40q-24 34-48 0z`,i%2?a:b))+Q(0,H-28,W,28,a),
+(a,b)=>L(`M30 100L100 30H${W-100}L${W-30} 100V${H-100}L${W-100} ${H-30}H100L30 ${H-100}Z`,a,9)+L(`M54 110L110 54H${W-110}L${W-54} 110V${H-110}L${W-110} ${H-54}H110L54 ${H-110}Z`,b,3),
+(a,b)=>n(46,i=>C((i*97)%W,i%2?15+(i*41)%85:H-15-(i*37)%85,7+(i*11)%22,i%3?a:b,'opacity=".3"'))+B(28,a,2),
+(a,b)=>corner(n(8,i=>Q(i*26,0,14,170-i*22,i%2?a:b))),
+(a,b)=>L(`M60 100C60 40 120 40 120 70S80 90 90 60M${W-60} 100c0-60-60-60-60-30s40 20 30-10M60 ${H-100}c0 60 60 60 60 30s-40-20-30 10M${W-60} ${H-100}c0 60-60 60-60 30s40-20 30 10M140 55H${W-140}M140 ${H-55}H${W-140}M55 140V${H-140}M${W-55} 140V${H-140}`,a,5,'stroke-linecap="round"')+C(561,55,10,b)+C(561,H-55,10,b),
+(a,b)=>n(3,i=>D(`M0 ${H}V${H-150+i*45}Q280 ${H-210+i*55} 561 ${H-90+i*30}T${W} ${H-170+i*55}V${H}Z`,i%2?b:a,'opacity=".2"'))+D(`M0 0H${W}V20Q561 90 0 20Z`,a)
+];
+})();
 function svg(t,d){const [bg,a,b,ink]=P[(t*7)%P.length],nm=d.name||'Ism familiya',fs=Math.max(34,Math.min(74,74-Math.max(0,nm.length-14)*2.2)),tf=Math.min(62,Math.floor(1000/Math.max(1,d.title.length)));
  const tx=(x,y,s,o,c)=>`<text x="${x}" y="${y}" font-size="${s}" ${o} fill="${c}">`;
- return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" font-family="${FN[t%5]}" text-anchor="middle">`+R(0,0,W,H,`fill="${bg}"`)+BGL(t,a,b)+F[t%10](a,b,bg)+
+ return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" font-family="${FN[t%5]}" text-anchor="middle">`+R(0,0,W,H,`fill="${bg}"`)+(t<100?BGL(t,a,b)+F[t%10](a,b,bg):NEWC[t-100](a,b,bg))+
  tx(561,215,tf,'font-weight="700" letter-spacing="6"',a)+esc(d.title.toUpperCase())+'</text>'+
  tx(561,262,21,'opacity=".7"',ink)+esc(d.sub)+'</text>'+
  tx(561,372,fs,'font-style="italic"',ink)+esc(nm)+'</text>'+R(311,396,501,2,`fill="${b}"`)+
@@ -849,12 +908,12 @@ function draw(){$('pv').innerHTML=svg(cur,tv())}
 $('ty').onchange=()=>pick(+$('ty').value);
 ['ti','nm','tx','dt','sg'].forEach(i=>$(i).addEventListener('input',draw));
 const dots=$('dots'),gal=$('gal'),smp={title:'Sertifikat',sub:TY[0][1],name:'Ism Familiya',text:'Yuqori natijalari uchun.',date:'10.11.2026',sg:'Direktor'};
-$('tc').textContent='(100 ta)';
+$('tc').textContent='(150 ta)';
 const all=document.createElement('button');all.className='all on';all.textContent='Hammasi';dots.appendChild(all);
 function filt(k,el){[].forEach.call(dots.children,c=>c.classList.remove('on'));el.classList.add('on');[].forEach.call(gal.children,g=>g.hidden=k>=0&&((g.dataset.t*7)%P.length)!==k)}
 all.onclick=()=>filt(-1,all);
 P.forEach((p,k)=>{const d=document.createElement('button');d.className='dot';d.style.background=`linear-gradient(135deg,${p[0]} 50%,${p[1]} 50%)`;d.setAttribute('aria-label','Rang '+(k+1));d.onclick=()=>filt(k,d);dots.appendChild(d)});
-for(let t=0;t<100;t++){const b=document.createElement('button');b.className='th'+(t?'':' on');b.dataset.t=t;b.setAttribute('aria-label','Shablon '+(t+1));b.innerHTML=svg(t,smp);
+for(let t=0;t<100+NEWC.length;t++){const b=document.createElement('button');b.className='th'+(t?'':' on');b.dataset.t=t;b.setAttribute('aria-label','Shablon '+(t+1));b.innerHTML=svg(t,smp);
  b.onclick=()=>{cur=t;[].forEach.call(gal.children,g=>g.classList.toggle('on',g===b));draw();$('pv').scrollIntoView({behavior:'smooth',block:'center'})};gal.appendChild(b)}
 pick(0);
 
@@ -1659,7 +1718,7 @@ function go(t){if(NEW.indexOf(t)>=0)return openN(t);$$('.panel').forEach(p=>p.hi
 const G={
 oyin:['Oʻyinlar','Soʻz va xotira oʻyinlari',[['soz','Soʻz topish','Yashirin soʻzni 6 urinishda toping','#2e7d4f',FXI.ab],['sq','Savolli soʻz','Sayt savol beradi, siz soʻzni topasiz','#c2622d',FXI.qs],['xot','Xotira kartalari','Bir xil juftlarni toping','#2f6f6a',FXI.cd]]],
 mutola:['Mutolaa','Kitoblar, audio kitoblar',[['kitob','Kitoblar','PDF shaklida oʻqing','#2f6f6a',FXI.bk],['audio','Audio kitoblar','Tinglab oʻrganing','#6c4fb8',FXI.hp]]],
-ofis:['Ofis','Sertifikat va hujjat tayyorlash',[['cert','Sertifikatlar','100 ta shablon, PDF/SVG/chop etish','#b08d4a',FXI.md],['od','Hujjat muharriri','Word kabi: shrift, rasm, jadval, PDF, ZIP','#1d4ed8',FXI.dc]]]};
+ofis:['Ofis','Sertifikat va hujjat tayyorlash',[['cert','Sertifikatlar','150 ta shablon, PDF/SVG/chop etish','#b08d4a',FXI.md],['od','Hujjat muharriri','Word kabi: shrift, rasm, jadval, PDF, ZIP','#1d4ed8',FXI.dc]]]};
 window.FXN={mkP,openN,NEW,G};const hp=mkP('grp','','','<div class="kg" id="hgrid"></div>');
 function hub(k){const g=G[k];hp.querySelector('h2').textContent=g[0];hp.querySelector('p').textContent=g[1];const h=$('#hgrid');h.innerHTML='';
  g[2].forEach(i=>{const b=document.createElement('button');b.className='kb';b.style.setProperty('--kc',i[3]);b.innerHTML='<i>'+i[4]+'</i><span>'+i[1]+'<small>'+i[2]+'</small></span>';b.onclick=()=>go(i[0]);h.appendChild(b)});openN('grp')}
@@ -4483,7 +4542,7 @@ g('jsm').onclick=()=>{if(!lf){g('jm').textContent='Avval katakni bosing';return}
 /* ---- "Saytda nimalar bor" ---- */
 const hero=$('.hero');if(hero){const p=hero.querySelector('p');if(p)p.innerHTML='Faxr.edu — oʻqish, ish va rivojlanish uchun <b>bitta qulay joy</b>. Sertifikat va hujjat tayyorlang, kitob oʻqing va tinglang, dunyoni kashf eting, kasbingizga tayyorligingizni sinang. roʻyxatdan oʻtmasdan, telefon va kompyuterda.';
  const pl=hero.querySelector('.pill');if(pl)pl.textContent='Bepul · Roʻyxatsiz · Telefon va kompyuterda';
- const N=s=>document.querySelectorAll(s).length,cards=[['Oʻyinlar','Soʻz topish, savolli soʻz va xotira kartalari. Bilimingiz va diqqatingizni oʻynab sinang.','gp','#2e7d4f'],['Mutolaa','<b>'+N('#shelf1 .bk')+' ta PDF kitob</b> va <b>'+N('#shelf2 .bk')+' ta audio kitob</b>: oʻzbek va jahon adabiyoti, rivojlanish.','bk','#2f6f6a'],['Ofis','100 ta sertifikat shabloni, Word kabi hujjat muharriri, Excel kabi jadval va QR-kod yaratuvchi.','fo','#1d4ed8'],['Dunyoda nimalar bor','3D globus: davlat yoki shaharni bosing va tarixi, aholisi, mashhur insonlarini oʻqing.','gl','#0e7490'],['Menga mos kasb','<b>'+N('#kg .kb')+' ta kasb</b>. Kasbni tanlang, test yeching va unga qanchalik tayyor ekaningizni bilib oling.','cmp','#c2622d'],['Asboblar','Haqiqiy kalkulyator, lotin-kirill oʻgiruvchi, parol, rasm siqish, taymer va boshqalar.','tl','#6c4fb8']];
+ const N=s=>document.querySelectorAll(s).length,cards=[['Oʻyinlar','Soʻz topish, savolli soʻz va xotira kartalari. Bilimingiz va diqqatingizni oʻynab sinang.','gp','#2e7d4f'],['Mutolaa','<b>'+N('#shelf1 .bk')+' ta PDF kitob</b> va <b>'+N('#shelf2 .bk')+' ta audio kitob</b>: oʻzbek va jahon adabiyoti, rivojlanish.','bk','#2f6f6a'],['Ofis','150 ta sertifikat shabloni, Word kabi hujjat muharriri, Excel kabi jadval va QR-kod yaratuvchi.','fo','#1d4ed8'],['Dunyoda nimalar bor','3D globus: davlat yoki shaharni bosing va tarixi, aholisi, mashhur insonlarini oʻqing.','gl','#0e7490'],['Menga mos kasb','<b>'+N('#kg .kb')+' ta kasb</b>. Kasbni tanlang, test yeching va unga qanchalik tayyor ekaningizni bilib oling.','cmp','#c2622d'],['Asboblar','Haqiqiy kalkulyator, lotin-kirill oʻgiruvchi, parol, rasm siqish, taymer va boshqalar.','tl','#6c4fb8']];
  const sec=document.createElement('section');sec.id='about';sec.innerHTML='<div class="wrap"><div class="hd" style="text-align:center"><h2>Saytda nimalar bor?</h2><p>Bosing va oʻsha boʻlimga oʻting</p></div><div class="ab">'+cards.map((c,i)=>'<button class="ac" data-i="'+i+'" style="--kc:'+c[3]+'"><i>'+FXI[c[2]]+'</i><div><h3>'+c[0]+'</h3><p>'+c[1]+'</p></div></button>').join('')+'</div></div>';hero.parentNode.insertBefore(sec,hero.nextSibling);
  sec.querySelectorAll('.ac').forEach(b=>b.onclick=()=>{const t=document.querySelectorAll('.portals')[0].children[+b.dataset.i];if(t)t.click()})}
 /* ---- Kalkulyator panelini Asboblar tabiga ulash ---- */
@@ -4553,7 +4612,7 @@ const st=document.createElement('style');st.textContent=`
 #reD g{transform-box:fill-box;transform-origin:center;animation:rsp .5s linear infinite}
 #rbb{position:fixed;left:0;top:0;max-width:240px;z-index:311;background:var(--surf);color:var(--ink);border:2px solid var(--acc);border-radius:16px 16px 4px 16px;padding:10px 14px;font:600 14px/1.4 var(--sans);box-shadow:0 10px 24px var(--sh);opacity:0;transform:scale(.8);transition:.25s;pointer-events:none}#rbb.show{opacity:1;transform:none}
 #rbm{position:fixed;left:0;top:0;z-index:311;display:grid;grid-template-columns:1fr 1fr;gap:12px 10px;padding:14px;background:var(--surf);border:1px solid var(--line);border-radius:20px;box-shadow:0 20px 50px rgba(0,0,0,.35);max-width:94vw}#rbm[hidden]{display:none}#rbm .kb2{height:auto;padding:12px 10px;font-size:14px;border-radius:14px}`;document.head.appendChild(st);
-const ab=g('about');if(ab){const N=s=>$$(s).length;ab.innerHTML='<div class="wrap"><div class="hd" style="text-align:center"><h2>Saytda nimalar bor?</h2></div><div style="max-width:820px;margin:0 auto;line-height:1.8;font-size:16.5px;color:var(--mute)"><p><b style="color:var(--ink)">Oʻyinlar.</b> Soʻz topish, savolli soʻz, xotira kartalari va tez hisob: bilimingizni va diqqatingizni oʻynab sinaysiz.</p><p><b style="color:var(--ink)">Mutolaa.</b> '+N('#shelf1 .bk')+' ta PDF kitob va '+N('#shelf2 .bk')+' ta audio kitob: oʻzbek va jahon adabiyoti hamda rivojlanish kitoblari. Ikkilanib qolsangiz, “Tasodifiy kitob” sizga bittasini tanlab beradi.</p><p><b style="color:var(--ink)">Ofis.</b> 100 ta tayyor sertifikat shabloni, Word kabi hujjat muharriri, Excel kabi jadval muharriri va chiroyli QR-kod yaratuvchi.</p><p><b style="color:var(--ink)">Dunyoda nimalar bor.</b> 3D globusdagi davlat yoki shaharni bosing va uning tarixini, aholisini hamda mashhur insonlarini oʻqing. Poytaxt viktorinasi bilimingizni sinaydi.</p><p><b style="color:var(--ink)">Menga mos kasb.</b> '+N('#kg .kb')+' ta kasb: kasbni tanlang, savollarga javob bering va unga qanchalik tayyor ekaningizni bilib oling.</p><p><b style="color:var(--ink)">Kerakli asboblar.</b> Oʻng pastdagi robotni bosing: kalkulyator, lotin-kirill oʻgiruvchi, taymer, parol yaratuvchi va boshqalar ochiladi. Ular har bir boʻlimda siz bilan birga turadi.</p></div></div>'}
+const ab=g('about');if(ab){const N=s=>$$(s).length;ab.innerHTML='<div class="wrap"><div class="hd" style="text-align:center"><h2>Saytda nimalar bor?</h2></div><div style="max-width:820px;margin:0 auto;line-height:1.8;font-size:16.5px;color:var(--mute)"><p><b style="color:var(--ink)">Oʻyinlar.</b> Soʻz topish, savolli soʻz, xotira kartalari va tez hisob: bilimingizni va diqqatingizni oʻynab sinaysiz.</p><p><b style="color:var(--ink)">Mutolaa.</b> '+N('#shelf1 .bk')+' ta PDF kitob va '+N('#shelf2 .bk')+' ta audio kitob: oʻzbek va jahon adabiyoti hamda rivojlanish kitoblari. Ikkilanib qolsangiz, “Tasodifiy kitob” sizga bittasini tanlab beradi.</p><p><b style="color:var(--ink)">Ofis.</b> 150 ta tayyor sertifikat shabloni, Word kabi hujjat muharriri, Excel kabi jadval muharriri va chiroyli QR-kod yaratuvchi.</p><p><b style="color:var(--ink)">Dunyoda nimalar bor.</b> 3D globusdagi davlat yoki shaharni bosing va uning tarixini, aholisini hamda mashhur insonlarini oʻqing. Poytaxt viktorinasi bilimingizni sinaydi.</p><p><b style="color:var(--ink)">Menga mos kasb.</b> '+N('#kg .kb')+' ta kasb: kasbni tanlang, savollarga javob bering va unga qanchalik tayyor ekaningizni bilib oling.</p><p><b style="color:var(--ink)">Kerakli asboblar.</b> Oʻng pastdagi robotni bosing: kalkulyator, lotin-kirill oʻgiruvchi, taymer, parol yaratuvchi va boshqalar ochiladi. Ular har bir boʻlimda siz bilan birga turadi.</p></div></div>'}
 const fw=document.createElement('div');fw.id='fw';fw.hidden=true;fw.innerHTML='<div class="fwh"><b>Kerakli asboblar</b><button class="fwx" aria-label="Yopish">×</button></div><div class="fwb"></div>';document.body.appendChild(fw);
 const fb=fw.querySelector('.fwb');fb.appendChild(g('tlt'));fb.appendChild(g('tlb'));
 const showW=()=>{fw.hidden=false},fwh=fw.querySelector('.fwh');fw.querySelector('.fwx').onclick=()=>{fw.hidden=true;setS('sad',2600,'Xayr, xoʻjayin... yana chaqiring.')};
@@ -4778,7 +4837,7 @@ function gather(dt){const b=bld;if(!b||b.t>112)return;b.gt+=dt;if(b.gt<.1)return
  gps.push({sx,sy,tx,ty,u:0,c:Math.min(sy,ty)-60-Math.random()*90})}
 function loop(t){const dt=Math.min(.04,(t-lt)/1000);lt=t;tm+=dt;cx.clearRect(0,0,W,H);const P=ph();
  if(S.winter&&S.snow){let n=Math.min(480,Math.ceil(W*H/3800));if(fl.length<n)for(let k=0;k<5;k++)spawn(Math.random()*W,-6,0,20+Math.random()*30)}
- const wind=Math.sin(tm*.3)*(6+30*P);
+ const wind=Math.sin(tm*.3)*(6+30*P)+Math.pow(Math.max(0,Math.sin(tm*.17)*Math.sin(tm*.53)),2)*90*P;
  for(let i=fl.length-1;i>=0;i--){const f=fl[i],vt=28+f.r*14;f.vy+=(vt-f.vy)*Math.min(1,2*dt);if(P>.05)f.vx+=((wind+Math.sin(tm*1.7+f.p)*(8+16*P))-f.vx)*Math.min(1,1.5*dt);f.x+=f.vx*dt;f.y+=f.vy*dt;
   if(f.y>=H-PL[col(f.x)]-f.r){addP(f.x,f.r*.95);fl.splice(i,1);continue}if(f.x<-10)f.x=W+10;if(f.x>W+10)f.x=-10;cx.globalAlpha=.55+f.r*.15;cx.fillStyle='#fff';cx.beginPath();cx.arc(f.x,f.y,f.r,0,6.3);cx.fill()}
  cx.globalAlpha=1;
@@ -4787,9 +4846,9 @@ function loop(t){const dt=Math.min(.04,(t-lt)/1000);lt=t;tm+=dt;cx.clearRect(0,0
  const rr=rb.getBoundingClientRect();if(P>.55&&rb.dataset.w)[.38,.62].forEach(q=>{const i=col(rr.left+rr.width*q);if(rr.bottom-6>H-PL[i]-4&&PL[i]>0)PL[i]=Math.max(0,PL[i]-2.5)});
  cx.fillStyle='#fff';cx.strokeStyle='rgba(120,170,210,.55)';cx.lineWidth=1.5;cx.beginPath();cx.moveTo(0,H);for(let i=0;i<PL.length;i++)cx.lineTo(i*CW,H-PL[i]);cx.lineTo(W+8,H);cx.closePath();cx.fill();cx.beginPath();for(let i=0;i<PL.length;i++)i?cx.lineTo(i*CW,H-PL[i]):cx.moveTo(0,H-PL[0]);cx.stroke();
  if(hold){hold.r=Math.min(22,hold.r+12*dt);const i=col(hold.x);PL[i]=Math.max(0,PL[i]-9*dt);ball(hold.x,hold.y,hold.r)}
- for(let i=balls.length-1;i>=0;i--){const b=balls[i];b.vy+=900*dt*(.4+P*.6);b.x+=b.vx*dt;b.y+=b.vy*dt;if(b.x<b.r||b.x>W-b.r){b.vx*=-.5;b.x=Math.max(b.r,Math.min(W-b.r,b.x))}
-  const gy=H-PL[col(b.x)];if(b.y+b.r>gy){b.y=gy-b.r;b.vy*=-.35*P;b.vx*=.8;if(Math.abs(b.vy)<60||P<.2){addP(b.x,b.r*.5);balls.splice(i,1);continue}}
-  if(b.x>rr.left+14&&b.x<rr.right-14&&b.y>rr.top+10&&b.y<rr.bottom-6){balls.splice(i,1);hit();continue}ball(b.x,b.y,b.r)}
+ for(let i=balls.length-1;i>=0;i--){const b=balls[i];b.vy+=900*dt*(.4+P*.6);const dr=Math.min(.1,(.25+4/b.r*.6)*P*dt);b.vx-=(b.vx-wind*2)*dr;b.vy-=b.vy*dr*.5;b.a=(b.a||0)+b.vx*dt/b.r;b.x+=b.vx*dt;b.y+=b.vy*dt;if(b.x<b.r||b.x>W-b.r){b.vx*=-.5;b.x=Math.max(b.r,Math.min(W-b.r,b.x))}
+  const gy=H-PL[col(b.x)];if(b.y+b.r>gy){if(P>.55&&b.vy>520&&b.r>6){for(let k=0;k<14;k++)spawn(b.x,gy-4,(Math.random()-.5)*220,-40-Math.random()*150,1+Math.random()*2);addP(b.x-6,b.r*.3);addP(b.x+6,b.r*.3);balls.splice(i,1);continue}b.vx+=(PL[col(b.x+8)]-PL[col(b.x-8)])*-6*P;b.y=gy-b.r;b.vy*=-.35*P;b.vx*=.8;if(Math.abs(b.vy)<60||P<.2){addP(b.x,b.r*.5);balls.splice(i,1);continue}}
+  if(b.x>rr.left+14&&b.x<rr.right-14&&b.y>rr.top+10&&b.y<rr.bottom-6){balls.splice(i,1);hit();continue}ball(b.x,b.y,b.r);cx.fillStyle='rgba(150,185,215,.7)';cx.beginPath();cx.arc(b.x+Math.cos(b.a)*b.r*.55,b.y+Math.sin(b.a)*b.r*.55,b.r*.18,0,6.3);cx.fill()}
  /* qorbola yasash: erkin yurganda */
  if(rb.dataset.w&&S.winter&&S.snow&&!bld)walkT+=dt;
  if(walkT>60&&!bld&&P>.1){walkT=0;const r=rb.getBoundingClientRect(),el=document.createElementNS?document.createElement('div'):null;el.className='smn';el.dataset.st='1';el.innerHTML='<svg viewBox="0 0 60 90" width="70" height="105"><g class="l1"><circle cx="30" cy="68" r="19" fill="#fff" stroke="#b9d3e6" stroke-width="2"/></g><g class="l2"><circle cx="30" cy="42" r="14" fill="#fff" stroke="#b9d3e6" stroke-width="2"/></g><g class="l3"><circle cx="30" cy="22" r="10.5" fill="#fff" stroke="#b9d3e6" stroke-width="2"/></g><g class="l4"><circle cx="26.5" cy="20" r="1.6" fill="#222"/><circle cx="33.5" cy="20" r="1.6" fill="#222"/><path d="M30 23l9 2-9 2z" fill="#f08a24"/><circle cx="30" cy="40" r="1.6" fill="#222"/><circle cx="30" cy="47" r="1.6" fill="#222"/><path d="M20 30q10 5 20 0v4q-10 5-20 0z" fill="#d6453d"/><path d="M21 14h18v-6H21zM18 14h24" stroke="#2d2a26" stroke-width="3" fill="#2d2a26"/></g></svg>';
@@ -5138,10 +5197,70 @@ Oksidlanish-qaytarilish|2Mg+CO2|2MgO+C|l s#222222|Magniy CO2 da ham yonadi.
 Oksidlanish-qaytarilish|Cu+2H2SO4|CuSO4+SO2+2H2O|b c#3b82f6 h|Mis konsentrlangan kislotada eriydi.
 Oksidlanish-qaytarilish|Cl2+H2O|HCl+HClO|c#e6f5a8|Xlorli suv (dezinfeksiya).
 Gidroliz|CaC2+2H2O|Ca(OH)2+C2H2|b p#ffffff|Karbiddan atsetilen gazi ajraladi.
-Korroziya|4Fe+3O2+6H2O|4Fe(OH)3|c#c25e00 p#a0522d|Temir zanglashi: sekin oksidlanish.`.split('\n').map(l=>{const a=l.split('|');return{t:a[0],r:pt(a[1]),p:pt(a[2]),e:a[3].split(' '),d:a[4]}});
-const nk=f=>({H:'H2',N:'N2',O:'O2',F:'F2',Cl:'Cl2',Br:'Br2',I:'I2'}[f]||f),key=a=>a.map(nk).sort().join('+'),MAP={};RX.forEach(r=>MAP[key(r.r.map(x=>x.f))]=r);
+Korroziya|4Fe+3O2+6H2O|4Fe(OH)3|c#c25e00 p#a0522d|Temir zanglashi: sekin oksidlanish.
+Yonish|4Li+O2|2Li2O|f#ff3b5c s#ffffff|Sharoit: qizdirish. Litiy qizil alanga bilan yonib, oksid hosil qiladi.
+Yonish|2Ca+O2|2CaO|f#ff7a3c s#ffffff|Sharoit: qizdirish. Kalsiy gʻisht-qizil alanga bilan yonadi.
+Yonish|2C+O2|2CO|f#4aa8ff|Sharoit: kislorod yetishmaganda. Zaharli is gazi hosil boʻladi.
+Yonish|2CO+O2|2CO2|f#4aa8ff h|Sharoit: yondirish. Is gazi koʻk alanga bilan yonadi.
+Yonish|2C2H6+7O2|4CO2+6H2O|f#6aa9ff h|Sharoit: yondirish. Etan toʻliq yonadi.
+Yonish|C2H4+3O2|2CO2+2H2O|f#ffd27a h|Sharoit: yondirish. Etilen yorugʻ alanga bilan yonadi.
+Yonish|2C4H10+13O2|8CO2+10H2O|f#6aa9ff h|Sharoit: yondirish. Butan (zajigalka gazi) yonadi.
+Yonish|2CH3OH+3O2|2CO2+4H2O|f#7aa7ff h|Sharoit: yondirish. Metanol deyarli koʻrinmas alanga beradi; juda zaharli.
+Birikish|2Na+O2|Na2O2|f#ffd23f s#ffffff|Sharoit: yondirish. Natriy sariq alanga bilan yonib, peroksid beradi.
+Birikish|2Ca+O2+2H2O|2Ca(OH)2|h|Kalsiy nam havoda asta oksidlanib, gidroksidga aylanadi.
+Birikish|H2+S|H2S|h s#e8e8a0|Sharoit: qizdirish. Palagʻda tuxum hidli zaharli gaz.
+Birikish|H2+Br2|2HBr|h c#c9772e|Sharoit: qizdirish. Vodorod bromid hosil boʻladi.
+Birikish|H2+I2|2HI|h s#8a3fbf|Sharoit: qizdirish. Reaksiya qaytar: HI yana parchalanishi mumkin.
+Birikish|2Al+3Cl2|2AlCl3|f#fff3b0 s#ffffff|Sharoit: qizdirish. Alyuminiy xlorda yorqin yonadi.
+Birikish|Cu+Cl2|CuCl2|f#3fd6a0 s#b5651d|Sharoit: qizdirilgan mis. Qoʻngʻir-sariq CuCl2 tutuni chiqadi.
+Birikish|2Al+3S|Al2S3|x l h|Sharoit: qizdirish. Juda shiddatli, issiqlik koʻp ajraladi.
+Birikish|3Mg+N2|Mg3N2|l s#e8e0a0|Sharoit: kuchli qizdirish. Magniy azotda ham yonadi.
+Birikish|6Li+N2|2Li3N|c#8a2b3a|Litiy azot bilan xona haroratida ham birikadi.
+Birikish|SO2+H2O|H2SO3|n|Kuchsiz va beqaror sulfit kislota hosil boʻladi.
+Birikish|P2O5+3H2O|2H3PO4|h|Sharoit: issiq suv. Ortofosfat kislota hosil boʻladi.
+Birikish|K2O+H2O|2KOH|h|Asosli oksid suv bilan ishqor beradi.
+Birikish|BaO+H2O|Ba(OH)2|h|Bariy oksidi suvda ishqor hosil qiladi.
+Birikish|2SO2+O2|2SO3|h s#ffffff|Sharoit: 450 °C, V2O5 katalizator. Sulfat kislota ishlab chiqarish bosqichi.
+Parchalanish|2Al2O3|4Al+3O2|b p#d9d9d9|Sharoit: suyuqlanmani elektroliz qilish (kriolitda, taxminan 950 °C).
+Parchalanish|2NaCl|2Na+Cl2|b c#d8e86a|Sharoit: suyuqlanmani elektroliz qilish.
+Parchalanish|NH4Cl|NH3+HCl|s#ffffff|Sharoit: qizdirish. Sovuq joyda gazlar qayta birikadi.
+Parchalanish|2NaNO3|2NaNO2+O2|b h|Sharoit: qizdirish. Selitra kislorod ajratadi.
+Parchalanish|2Cu(NO3)2|2CuO+4NO2+O2|b s#b5651d c#2b2b2b|Sharoit: qizdirish. Qoʻngʻir gaz chiqadi, qora CuO qoladi.
+Parchalanish|MgCO3|MgO+CO2|b h|Sharoit: kuchli qizdirish.
+Parchalanish|2Fe(OH)3|Fe2O3+3H2O|c#8b2e16 h|Sharoit: qizdirish. Qoʻngʻir choʻkma qizil-qoʻngʻir oksidga aylanadi.
+Parchalanish|2AgCl|2Ag+Cl2|p#6b6b6b|Sharoit: yorugʻlik. Oq AgCl qorayadi (fotografiya asosi).
+Oʻrin olish|2Li+2H2O|2LiOH+H2|b h|Litiy suvda suzib, vodorod ajratadi; natriydan sekinroq.
+Oʻrin olish|Ba+2H2O|Ba(OH)2+H2|b h|Bariy suv bilan faol taʼsirlashadi.
+Oʻrin olish|Mg+H2SO4|MgSO4+H2|b h|Sharoit: suyultirilgan kislota.
+Oʻrin olish|2Al+3H2SO4|Al2(SO4)3+3H2|b h|Sharoit: suyultirilgan kislota. Oksid parda erigach gaz ajraladi.
+Oʻrin olish|Mg+CuSO4|MgSO4+Cu|c#e8f4ee p#b87333 h|Faolroq magniy misni siqib chiqaradi.
+Oʻrin olish|2Al+3CuCl2|2AlCl3+3Cu|c#eef6f2 p#b87333 h|Alyuminiy misni siqib chiqaradi, eritma rangsizlanadi.
+Oʻrin olish|Br2+2KI|2KBr+I2|c#8b5a2b|Brom yoddan faolroq, shuning uchun uni siqib chiqaradi.
+Oʻrin olish|Cl2+2NaBr|2NaCl+Br2|c#d98e2b|Xlor bromni siqib chiqaradi, eritma sargʻayadi.
+Choʻkma|BaCl2+Na2SO4|BaSO4+2NaCl|p#ffffff|Kislotada erimaydigan oq choʻkma.
+Choʻkma|AgNO3+KBr|AgBr+KNO3|p#f2ecc2|Och sariq AgBr: bromid ioniga sifatli reaksiya.
+Choʻkma|AgNO3+KI|AgI+KNO3|p#f4dc4a|Sariq AgI: yodid ioniga sifatli reaksiya.
+Choʻkma|FeSO4+2NaOH|Fe(OH)2+Na2SO4|p#7fa37a|Yashilroq choʻkma havoda asta qoʻngʻirlashadi.
+Choʻkma|MgCl2+2NaOH|Mg(OH)2+2NaCl|p#ffffff|Oq Mg(OH)2 choʻkmasi.
+Choʻkma|AlCl3+3NaOH|Al(OH)3+3NaCl|p#eef2f5|Oq iviqsimon choʻkma; ortiqcha ishqorda eriydi.
+Choʻkma|ZnSO4+2NaOH|Zn(OH)2+Na2SO4|p#ffffff|Oq choʻkma; ortiqcha ishqorda eriydi.
+Choʻkma|CuSO4+Na2S|CuS+Na2SO4|p#161616|Qora CuS choʻkmasi.
+Almashinish|K2CO3+2HCl|2KCl+H2O+CO2|b|Karbonat kislota taʼsirida CO2 ajratadi.
+Almashinish|Na2SO3+2HCl|2NaCl+H2O+SO2|b|Oʻtkir hidli SO2 gazi ajraladi.
+Almashinish|FeS+2HCl|FeCl2+H2S|b|Vodorod sulfid ajraladi: zaharli gaz.
+Almashinish|NH4Cl+NaOH|NaCl+NH3+H2O|b h|Sharoit: qizdirish. Ammiak hidi chiqadi (NH4+ ga sifatli reaksiya).
+Neytrallanish|HCl+KOH|KCl+H2O|h|Kuchli kislota va kuchli asos neytrallanadi.
+Neytrallanish|HNO3+NaOH|NaNO3+H2O|h|Natriy nitrat va suv hosil boʻladi.
+Neytrallanish|CH3COOH+NaOH|CH3COONa+H2O|h|Kuchsiz sirka kislota ishqor bilan neytrallanadi.
+Neytrallanish|H3PO4+3NaOH|Na3PO4+3H2O|h|Sharoit: ishqor yetarli boʻlganda toʻliq neytrallanadi.
+Neytrallanish|MgO+2HCl|MgCl2+H2O|h|Asosli oksid kislotada eriydi.
+Neytrallanish|Al(OH)3+3HCl|AlCl3+3H2O|h|Amfoter gidroksid kislotada eriydi.
+Oksidlanish-qaytarilish|WO3+3H2|W+3H2O|h p#8a8f98|Sharoit: taxminan 800 °C. Volfram olish usuli.
+Oksidlanish-qaytarilish|2H2S+SO2|3S+2H2O|p#f2d21b|Sariq oltingugurt ajraladi.
+Oksidlanish-qaytarilish|SiO2+2Mg|2MgO+Si|l h|Sharoit: kuchli qizdirish. Kremniy olinadi.`.split('\n').map(l=>{const a=l.split('|');return{t:a[0],r:pt(a[1]),p:pt(a[2]),e:a[3].split(' '),d:a[4]}});
+const nk=f=>({H:'H2',N:'N2',O:'O2',F:'F2',Cl:'Cl2',Br:'Br2',I:'I2'}[f]||f),key=a=>a.map(nk).sort().join('+'),MAP={};RX.forEach(r=>{const k=key(r.r.map(x=>x.f));if(!MAP[k])MAP[k]=r});
 const side=a=>a.map(x=>(x.n>1?x.n:'')+x.f.replace(/(\d+)/g,'<sub>$1</sub>')).join(' + '),eq=r=>side(r.r)+' → '+side(r.p),fh=f=>f.replace(/(\d+)/g,'<sub>$1</sub>');
-const NAME=Object.fromEntries('H2O:suv;HCl:xlorid kislota;H2SO4:sulfat kislota;HNO3:nitrat kislota;NaOH:natriy gidroksid (kaustik soda);KOH:kaliy gidroksid;NaCl:natriy xlorid (osh tuzi);CaCO3:kalsiy karbonat (boʻr);CuSO4:mis(II) sulfat;AgNO3:kumush nitrat;Na2CO3:soda;NaHCO3:ichimlik sodasi;NH3:ammiak;CO2:karbonat angidrid;CO:is gazi;CH4:metan;C2H5OH:etil spirti;CH3COOH:sirka kislota;H2O2:vodorod peroksid;CaO:soʻndirilmagan ohak;Ca(OH)2:ohakli suv;Fe2O3:temir(III) oksidi;KMnO4:kaliy permanganat;C6H12O6:glyukoza;C2H2:atsetilen;CuO:mis(II) oksidi;HgO:simob oksidi;ZnCl2:rux xlorid;FeCl3:temir(III) xlorid;FeCl2:temir(II) xlorid;FeSO4:temir(II) sulfat;ZnSO4:rux sulfat;MgCl2:magniy xlorid;MgO:magniy oksidi;AlCl3:alyuminiy xlorid;Al2O3:alyuminiy oksidi;KCl:kaliy xlorid;KI:kaliy yodid;BaCl2:bariy xlorid;BaSO4:bariy sulfat;AgCl:kumush xlorid;NaNO3:natriy nitrat;KNO3:kaliy nitrat;Cu(OH)2:mis(II) gidroksid;Fe(OH)3:temir(III) gidroksid;Pb(NO3)2:qoʻrgʻoshin nitrat;PbI2:qoʻrgʻoshin yodid;CaCl2:kalsiy xlorid;CaSO4:gips;Na2SO4:natriy sulfat;SO2:oltingugurt(IV) oksidi;SO3:oltingugurt(VI) oksidi;NO:azot(II) oksidi;NO2:azot(IV) oksidi;C3H8:propan;H2S:vodorod sulfid;H2CO3:karbonat kislota;H2SO3:sulfit kislota;H3PO4:fosfat kislota;P2O5:fosfor(V) oksidi;Na2O:natriy oksidi;NH4Cl:nashatir;NH4OH:nashatir spirti;CaC2:kalsiy karbid;HClO:gipoxlorit kislota;Fe3O4:magnetit;FeS:temir(II) sulfid;ZnS:rux sulfid;KClO3:bertole tuzi;K2MnO4:kaliy manganat;MnO2:marganets(IV) oksidi;Cu(NO3)2:mis(II) nitrat;CH3COONa:natriy atsetat'.split(';').map(x=>x.split(':')));
+const NAME=Object.fromEntries('H2O:suv;HCl:xlorid kislota;H2SO4:sulfat kislota;HNO3:nitrat kislota;NaOH:natriy gidroksid (kaustik soda);KOH:kaliy gidroksid;NaCl:natriy xlorid (osh tuzi);CaCO3:kalsiy karbonat (boʻr);CuSO4:mis(II) sulfat;AgNO3:kumush nitrat;Na2CO3:soda;NaHCO3:ichimlik sodasi;NH3:ammiak;CO2:karbonat angidrid;CO:is gazi;CH4:metan;C2H5OH:etil spirti;CH3COOH:sirka kislota;H2O2:vodorod peroksid;CaO:soʻndirilmagan ohak;Ca(OH)2:ohakli suv;Fe2O3:temir(III) oksidi;KMnO4:kaliy permanganat;C6H12O6:glyukoza;C2H2:atsetilen;CuO:mis(II) oksidi;HgO:simob oksidi;ZnCl2:rux xlorid;FeCl3:temir(III) xlorid;FeCl2:temir(II) xlorid;FeSO4:temir(II) sulfat;ZnSO4:rux sulfat;MgCl2:magniy xlorid;MgO:magniy oksidi;AlCl3:alyuminiy xlorid;Al2O3:alyuminiy oksidi;KCl:kaliy xlorid;KI:kaliy yodid;BaCl2:bariy xlorid;BaSO4:bariy sulfat;AgCl:kumush xlorid;NaNO3:natriy nitrat;KNO3:kaliy nitrat;Cu(OH)2:mis(II) gidroksid;Fe(OH)3:temir(III) gidroksid;Pb(NO3)2:qoʻrgʻoshin nitrat;PbI2:qoʻrgʻoshin yodid;CaCl2:kalsiy xlorid;CaSO4:gips;Na2SO4:natriy sulfat;SO2:oltingugurt(IV) oksidi;SO3:oltingugurt(VI) oksidi;NO:azot(II) oksidi;NO2:azot(IV) oksidi;C3H8:propan;H2S:vodorod sulfid;H2CO3:karbonat kislota;H2SO3:sulfit kislota;H3PO4:fosfat kislota;P2O5:fosfor(V) oksidi;Na2O:natriy oksidi;NH4Cl:nashatir;NH4OH:nashatir spirti;CaC2:kalsiy karbid;HClO:gipoxlorit kislota;Fe3O4:magnetit;FeS:temir(II) sulfid;ZnS:rux sulfid;KClO3:bertole tuzi;K2MnO4:kaliy manganat;MnO2:marganets(IV) oksidi;Cu(NO3)2:mis(II) nitrat;CH3COONa:natriy atsetat;Li2O:litiy oksidi;Na2O2:natriy peroksid;C2H6:etan;C2H4:etilen;C4H10:butan;CH3OH:metil spirti;HBr:vodorod bromid;HI:vodorod yodid;CuCl2:mis(II) xlorid;Al2S3:alyuminiy sulfid;Mg3N2:magniy nitrid;Li3N:litiy nitrid;K2O:kaliy oksidi;BaO:bariy oksidi;Ba(OH)2:bariy gidroksid;NaNO2:natriy nitrit;MgCO3:magniy karbonat;LiOH:litiy gidroksid;MgSO4:magniy sulfat;Al2(SO4)3:alyuminiy sulfat;KBr:kaliy bromid;NaBr:natriy bromid;AgBr:kumush bromid;AgI:kumush yodid;Fe(OH)2:temir(II) gidroksid;Mg(OH)2:magniy gidroksid;Al(OH)3:alyuminiy gidroksid;Zn(OH)2:rux gidroksid;Na2S:natriy sulfid;CuS:mis(II) sulfid;K2CO3:potash;Na2SO3:natriy sulfit;Na3PO4:natriy fosfat;WO3:volfram(VI) oksidi;SiO2:qum (kremniy oksidi)'.split(';').map(x=>x.split(':')));
 const nm=f=>NAME[f]||(SY.indexOf(f)>=0?NM[SY.indexOf(f)]:/^[A-Z][a-z]?2$/.test(f)&&SY.indexOf(f.slice(0,-1))>=0?NM[SY.indexOf(f.slice(0,-1))].toLowerCase()+' gazi/molekulasi':'');
 const COMP=[];RX.forEach(r=>r.r.concat(r.p).forEach(x=>{if(!/^[A-Z][a-z]?2?$/.test(x.f)&&COMP.indexOf(x.f)<0)COMP.push(x.f)}));
 const CPK={H:'#f4f4f4',C:'#555',N:'#3050f8',O:'#ff3030',F:'#7f7',Cl:'#2c2',Br:'#a52',I:'#94d',S:'#ee3',P:'#f80',Na:'#ab5cf2',K:'#8f40d4',Ca:'#3dff00',Mg:'#8aff00',Fe:'#e06633',Cu:'#c88033',Zn:'#7d80b0',Al:'#bfa6a6',Ag:'#ccc',Pb:'#575961',Ba:'#00c900',Hg:'#b8b8d0',Mn:'#9c7ac7'};
@@ -5157,7 +5276,7 @@ const chips=()=>{const c=$('#chs');c.innerHTML=sel.length?'':'<span style="color
 const EF={f:'🔥 alanga',b:'🫧 gaz pufakchalari ajraladi',p:'⬇ choʻkma tushadi',c:'🎨 eritma rangi oʻzgaradi',x:'💥 portlash / shiddatli reaksiya',l:'✨ koʻzni qamashtiruvchi nur',s:'☁ tutun hosil boʻladi',h:'🌡 issiqlik ajraladi',n:'sezilarli tashqi oʻzgarish yoʻq'};
 const TY={Birikish:'Ikki yoki undan koʻp modda birikib, bitta murakkab modda hosil qiladi: A + B → AB.',Parchalanish:'Bitta murakkab modda (qizdirish, tok yoki katalizator taʼsirida) oddiyroq moddalarga ajraladi: AB → A + B.','Oʻrin olish':'Faolroq element kamroq faol elementning oʻrnini egallaydi: A + BC → AC + B.',Almashinish:'Ikki murakkab modda tarkibiy qismlarini almashtiradi: AB + CD → AD + CB.','Choʻkma':'Ikki eritma qoʻshilganda suvda erimaydigan modda (choʻkma) hosil boʻladi.',Neytrallanish:'Kislota va asos reaksiyasi: tuz va suv hosil boʻladi, issiqlik ajraladi.',Yonish:'Modda kislorod bilan tez birikib, issiqlik va yorugʻlik chiqaradi.','Oksidlanish-qaytarilish':'Elektronlar bir moddadan boshqasiga oʻtadi: biri oksidlanadi, ikkinchisi qaytariladi.',Fotosintez:'Yorugʻlik energiyasi hisobiga CO2 va suvdan organik modda hosil boʻladi.',Gidroliz:'Modda suv bilan taʼsirlashib parchalanadi.',Korroziya:'Metall havo va namlik taʼsirida sekin oksidlanadi (zanglaydi).'};
 function acnt(f){const st=[{}];const re=/([A-Z][a-z]?)(\d*)|(\()|\)(\d*)/g;let m;while(m=re.exec(f)){if(m[1]){const o=st[st.length-1];o[m[1]]=(o[m[1]]||0)+(+m[2]||1)}else if(m[3])st.push({});else{const g=st.pop(),n=+m[4]||1,o=st[st.length-1];for(const k in g)o[k]=(o[k]||0)+g[k]*n}}return st[0]}
-const sc=a=>{const t={};a.forEach(x=>{const q=acnt(x.f);for(const k in q)t[k]=(t[k]||0)+q[k]*x.n});return t},ln=a=>a.map(x=>nm(x.f)||x.f).join(' + '),WET=/^(HCl|H2SO4|HNO3|NaOH|KOH|Ca\(OH\)2|CuSO4|AgNO3|BaCl2|KI|Pb\(NO3\)2|FeCl3|CaCl2|Na2CO3|NaHCO3|CH3COOH|H2O)$/;
+const sc=a=>{const t={};a.forEach(x=>{const q=acnt(x.f);for(const k in q)t[k]=(t[k]||0)+q[k]*x.n});return t},ln=a=>a.map(x=>nm(x.f)||x.f).join(' + '),WET=/^(HCl|H2SO4|HNO3|NaOH|KOH|Ca\(OH\)2|CuSO4|AgNO3|BaCl2|KI|Pb\(NO3\)2|FeCl3|CaCl2|Na2CO3|NaHCO3|CH3COOH|H2O|CuCl2|NaBr|KBr|FeSO4|MgCl2|AlCl3|ZnSO4|Na2S|K2CO3|Na2SO3|H3PO4)$/;
 function show(r){const L=sc(r.r),R=sc(r.p),bl=Object.keys(L).map(k=>k+': '+L[k]+' → '+R[k]).join(' · '),ef=r.e.map(x=>EF[x[0]]).filter((x,i,a)=>a.indexOf(x)===i);$('#chr').innerHTML='<span class="rbd">'+r.t+'</span><div class="eq">'+eq(r)+'</div><div style="color:var(--mute);font-size:14px">'+ln(r.r)+' → '+ln(r.p)+'</div><p style="margin:10px 0 0">'+r.d+'</p><div class="bx"><b>Nimani koʻrasiz</b>'+ef.join('<br>')+'</div><div class="bx"><b>Bu qanday reaksiya?</b>'+(TY[r.t]||'')+'</div><div class="bx"><b>Atomlar balansi ✓</b>'+bl+'<br><small style="color:var(--mute)">Reaksiyada atomlar yoʻqolmaydi va paydo boʻlmaydi — faqat qayta guruhlanadi, shuning uchun chap va oʻng tomonda soni teng.</small></div>'+(r.e.some(x=>x[0]==='x')?'<div class="wn">⚠ Real hayotda xavfli: faqat virtual koʻring, uyda takrorlamang.</div>':'')}
 function mkM(a){const o=[];a.forEach(x=>{for(let i=0;i<Math.min(x.n,3);i++)o.push(x.f)});return o.slice(0,5)}
 function start(r,reactants){A={r,dry:r?!r.r.some(x=>WET.test(x.f)):false,t:0,P:[],acc:{},sed:0,flash:0,ring:0,shake:0,liq:[167,216,240],tg:null,R:reactants,Pm:r?mkM(r.p):[],Rm:r?mkM(r.r):[]};if(r){const E=r.e,g=c=>{const x=E.find(y=>y[0]===c);return x&&x.indexOf('#')>0?rgb(x.slice(x.indexOf('#'))):null},cc=g('c'),pp=g('p');if(cc)A.tg=cc;else if(pp)A.tg=A.liq.map((v,i)=>v*.6+pp[i]*.4)}}
@@ -5195,12 +5314,13 @@ function frame(dt){const t=A?A.t+=dt:0,T0=1.6;const bm=bs(),bn=$('#chst');if(bn.
   cx.fillStyle='rgba(255,255,255,.18)';cx.fillRect(172,198,176,3);cx.globalAlpha=1;
   /* zarralar */
   for(let i=A.P.length-1;i>=0;i--){const p=A.P[i];p.l+=dt;const u=p.l/p.m;p.x+=p.vx*dt;p.y+=p.vy*dt;
-   if(p.k==='d'){p.vy+=500*dt;if(p.y>=(A.dry?290:200)){A.P.splice(i,1);for(let j=0;j<2;j++)emit('sp',{y:200,vx:rr(-50,50),vy:rr(-120,-40),m:.5,r:1.6,c:p.c});continue}cx.fillStyle=p.c;cx.beginPath();cx.arc(p.x,p.y,p.r,0,6.3);cx.fill()}
-   else if(p.k==='f'){if(u>=1){A.P.splice(i,1);continue}p.r*=.985;cx.globalCompositeOperation='lighter';const gr=cx.createRadialGradient(p.x,p.y,0,p.x,p.y,p.r);const co=rgb(p.c);gr.addColorStop(0,'rgba(255,255,220,'+(.9*(1-u))+')');gr.addColorStop(.5,'rgba('+co+','+(.55*(1-u))+')');gr.addColorStop(1,'rgba('+co+',0)');cx.fillStyle=gr;cx.beginPath();cx.arc(p.x,p.y,p.r,0,6.3);cx.fill();cx.globalCompositeOperation='source-over'}
-   else if(p.k==='b'){p.x+=Math.sin(p.l*9+p.r)*.4;if(p.y<(A.dry?90:200)){A.P.splice(i,1);continue}cx.strokeStyle='rgba(255,255,255,.75)';cx.lineWidth=1.3;cx.beginPath();cx.arc(p.x,p.y,p.r,0,6.3);cx.stroke()}
-   else if(p.k==='p'){if(p.y>=300-A.sed-2){A.sed=Math.min(28,A.sed+.22);A.P.splice(i,1);continue}cx.fillStyle=p.c;cx.beginPath();cx.arc(p.x,p.y,p.r,0,6.3);cx.fill()}
-   else if(p.k==='s'){if(u>=1){A.P.splice(i,1);continue}p.r+=dt*8;const co=rgb(p.c);cx.fillStyle='rgba('+co+','+(.32*(1-u))+')';cx.beginPath();cx.arc(p.x,p.y,p.r,0,6.3);cx.fill()}
-   else if(p.k==='sp'){if(u>=1){A.P.splice(i,1);continue}p.vy+=600*dt;cx.fillStyle=p.c;cx.globalAlpha=1-u;cx.beginPath();cx.arc(p.x,p.y,p.r,0,6.3);cx.fill();cx.globalAlpha=1}}
+   if(p.k==='d'){p.vy+=(500-p.vy*.6)*dt;if(p.y>=(A.dry?290:200)){A.P.splice(i,1);if(!A.dry)emit('rp',{x:p.x,y:200,m:.7,r:2});for(let j=0;j<3;j++)emit('sp',{x:p.x,y:A.dry?288:198,vx:rr(-50,50),vy:rr(-120,-40),m:.5,r:1.6,c:p.c});continue}cx.fillStyle=p.c;cx.beginPath();cx.arc(p.x,p.y,p.r,0,6.3);cx.fill()}
+   else if(p.k==='f'){if(u>=1){A.P.splice(i,1);continue}p.r*=Math.pow(.4,dt);p.vy-=120*dt;p.vx+=((260-p.x)*1.6+Math.sin(p.l*22+p.m*40)*90)*dt;cx.globalCompositeOperation='lighter';const gr=cx.createRadialGradient(p.x,p.y,0,p.x,p.y,p.r);const co=rgb(p.c);gr.addColorStop(0,'rgba(255,255,220,'+(.9*(1-u))+')');gr.addColorStop(.5,'rgba('+co+','+(.55*(1-u))+')');gr.addColorStop(1,'rgba('+co+',0)');cx.fillStyle=gr;cx.beginPath();cx.arc(p.x,p.y,p.r,0,6.3);cx.fill();cx.globalCompositeOperation='source-over'}
+   else if(p.k==='b'){p.vy-=(40+p.r*22)*dt;p.vy*=1-Math.min(.5,(3.2-p.r*.3)*dt);p.r+=dt*.7;p.x=Math.max(178,Math.min(342,p.x+Math.sin(p.l*9+p.r*3)*.6));if(p.y<(A.dry?90:200)){A.P.splice(i,1);if(!A.dry){emit('rp',{x:p.x,y:200,m:.5,r:p.r});if(p.r>4)emit('sp',{x:p.x,y:198,vx:rr(-30,30),vy:rr(-90,-40),m:.4,r:1.3,c:'#dff3ff'})}continue}cx.strokeStyle='rgba(255,255,255,.75)';cx.lineWidth=1.3;cx.beginPath();cx.arc(p.x,p.y,p.r,0,6.3);cx.stroke()}
+   else if(p.k==='p'){if(p.y>=300-A.sed-2){A.sed=Math.min(28,A.sed+.22);A.P.splice(i,1);continue}p.vy+=(90*p.r-p.vy*3)*dt;p.vx=Math.sin(p.l*3+p.r*7)*9;p.x=Math.max(178,Math.min(342,p.x));cx.fillStyle=p.c;cx.beginPath();cx.arc(p.x,p.y,p.r,0,6.3);cx.fill()}
+   else if(p.k==='rp'){if(u>=1){A.P.splice(i,1);continue}cx.strokeStyle='rgba(255,255,255,'+.7*(1-u)+')';cx.lineWidth=1.2;cx.beginPath();cx.ellipse(p.x,200,p.r+u*16,1.5+u*3,0,0,6.3);cx.stroke()}
+   else if(p.k==='s'){if(u>=1){A.P.splice(i,1);continue}p.r+=dt*8;p.vx+=(Math.sin(p.l*3+p.y*.05)*30-p.vx*.8)*dt;p.vy*=1-.25*dt;const co=rgb(p.c);cx.fillStyle='rgba('+co+','+(.32*(1-u))+')';cx.beginPath();cx.arc(p.x,p.y,p.r,0,6.3);cx.fill()}
+   else if(p.k==='sp'){if(u>=1){A.P.splice(i,1);continue}p.vy+=600*dt;if(p.y>308&&p.vy>0){p.y=308;p.vy*=-.45;p.vx*=.7}cx.fillStyle=p.c;cx.globalAlpha=1-u;cx.beginPath();cx.arc(p.x,p.y,p.r,0,6.3);cx.fill();cx.globalAlpha=1}}
   /* idish shishasi */
   cx.strokeStyle='rgba(255,255,255,.7)';cx.lineWidth=3;cx.beginPath();cx.moveTo(166,70);cx.lineTo(172,288);cx.quadraticCurveTo(172,302,186,302);cx.lineTo(334,302);cx.quadraticCurveTo(348,302,348,288);cx.lineTo(354,70);cx.stroke();cx.strokeStyle='rgba(255,255,255,.35)';cx.lineWidth=2;cx.beginPath();cx.moveTo(186,100);cx.lineTo(188,270);cx.stroke();
   if(act&&has('l')){const q=cx.createRadialGradient(260,200,5,260,200,170);q.addColorStop(0,'rgba(255,255,255,'+(.8+.15*Math.sin(t*20))+')');q.addColorStop(.3,'rgba(255,245,200,.4)');q.addColorStop(1,'rgba(255,245,200,0)');cx.globalCompositeOperation='lighter';cx.fillStyle=q;cx.fillRect(0,0,520,330);cx.globalCompositeOperation='source-over'}
@@ -5405,7 +5525,57 @@ Mevali yogʻurt parfe|s|15 daq (+1 soat sovitish)|4 kishi|Oson|Yogʻurt, granola
 Baklava|s|1 soat 20 daq (+4 soat ivitish)|12 ta|Murakkab|Yupqa yufka qatlamlari, yongʻoq va sirop bilan pishadigan sharq shirinligi.|500 g yupqa yufka (filo);250 g sariyogʻ;300 g yongʻoq;300 g shakar;250 ml suv;3 osh qoshiq asal;1 osh qoshiq limon sharbati#Yongʻoqni maydalab, 50 g shakar bilan aralashtir.#Qolipga yufka qatlamini yozib, har birini erigan sariyogʻ bilan yogʻla. 8 qatlam qilib yongʻoq sep.#Yana yufka va yongʻoq qatlamlarini takrorla, oxirida 8 qatlam yufka yop.#Rombsimon qilib kes va 175 °C da 45 daqiqa tillarang boʻlguncha pishir.#250 g shakar, suv, asal va limon sharbatini 10 daqiqa qaynatib, sovit.#Issiq baklavaga sovuq siropni quy. Kamida 4 soat ivit.|Issiq baklavaga sovuq sirop quysang, qirsildoqligi saqlanadi.
 Shirguruch|s|1 soat|6 kishi|Oson|Sutda pishirilgan yumshoq va shirin guruch shirinligi.|1 stakan guruch;1 litr sut;100 g shakar;1 osh qoshiq sariyogʻ;Tuz — chimdim;Doichin yoki mayiz — bezash uchun#Guruchni yuvib, qaynoq suvda 5 daqiqa qaynatib, suvini toʻk.#Sutni qaynatib, guruchni sol. Past olovda 30–40 daqiqa tez-tez aralashtirib pishir.#Shakar va tuzni qoʻsh, yana 10 daqiqa pishir.#Sariyogʻni sol va olovdan ol.#Issiq yoki sovuq holda doichin yoki mayiz bilan ber.|Sut kuyib qolmasligi uchun tagi qalin qozon ishlat.
 Mannik|s|1 soat 20 daq|8 kishi|Oson|Manka yormasi va kefirdan tayyorlanadigan yumshoq, mayin pirog.|1 stakan manka;1 stakan kefir yoki qatiq;1 stakan shakar;3 ta tuxum;1 stakan un;1 choy qoshiq pishirish upasi;80 g sariyogʻ;Vanilin — chimdim#Manka va kefirni aralashtirib, 30 daqiqa shishishi uchun qoldir.#Tuxum va shakarni koʻpirtirib, erigan sariyogʻni qoʻsh.#Manka aralashmasi, un, pishirish upasi va vanilinni qoʻshib, silliq xamir qil.#Yogʻlangan qolipga quyib, 180 °C da 40–45 daqiqa pishir.#Sovitib, pudra sep.|Manka yaxshi shishmasa, mannik zich boʻladi — 30 daqiqa kutish shart.
-Shakarpara|s|50 daq|10 kishi|Oson|Qovurilib, shakar siropiga botirilgan qirsildoq oʻzbek shirinligi.|500 g un;2 ta tuxum;150 ml sut;100 g sariyogʻ;Tuz — chimdim;Qovurish uchun yogʻ;150 g shakar;100 ml suv#Un, tuxum, sut, erigan sariyogʻ va tuzdan yumshoq xamir qor, 20 daqiqa tindir.#Xamirni 5 mm qalinlikda yoz va rombsimon boʻlaklarga kes.#Qaynoq yogʻda tillarang boʻlguncha qovur, qogʻozda yogʻini ol.#Shakar va suvdan quyuq sirop qaynat, qovurilgan boʻlaklarni unga aralashtirib, sovit.#Quruq idishda saqla.|Siropni ortiqcha qaynatma — qaynab qolsa, shakarpara qattiqlashadi.`.split('\n').map((l,i)=>{const a=l.split('|'),q=a[6].split('#');return{id:i,n:a[0],c:a[1],t:a[2],s:a[3],l:a[4],d:a[5],g:q[0].split(';').map(x=>x.trim()),p:q.slice(1).map(x=>x.trim()),k:a[7]}});
+Shakarpara|s|50 daq|10 kishi|Oson|Qovurilib, shakar siropiga botirilgan qirsildoq oʻzbek shirinligi.|500 g un;2 ta tuxum;150 ml sut;100 g sariyogʻ;Tuz — chimdim;Qovurish uchun yogʻ;150 g shakar;100 ml suv#Un, tuxum, sut, erigan sariyogʻ va tuzdan yumshoq xamir qor, 20 daqiqa tindir.#Xamirni 5 mm qalinlikda yoz va rombsimon boʻlaklarga kes.#Qaynoq yogʻda tillarang boʻlguncha qovur, qogʻozda yogʻini ol.#Shakar va suvdan quyuq sirop qaynat, qovurilgan boʻlaklarni unga aralashtirib, sovit.#Quruq idishda saqla.|Siropni ortiqcha qaynatma — qaynab qolsa, shakarpara qattiqlashadi.
+Toʻy oshi|u|3 soat|10|Qiyin|Noʻxat va mayizli toʻy palovi.|1.5 kg guruch;1.5 kg sabzi;1 kg goʻsht;400 ml yogʻ;150 g noʻxat;100 g mayiz;zira, tuz#Yogʻda piyoz va goʻshtni qovur, sabzini qoʻsh.#Suv, ziravor va ivitilgan noʻxat solib 1 soat qaynat.#Guruch va mayizni solib, suvi tortilgach 30 daqiqa damla.|Noʻxatni kechasi ivit.
+Samarqand palovi|u|2.5 soat|6|Oʻrtacha|Masalliqlari aralashtirilmay, qatlamlab suziladigan palov.|1 kg guruch;1 kg sariq sabzi;700 g goʻsht;200 ml zigʻir yoki paxta yogʻi;2 piyoz;zira, tuz#Goʻsht va piyozni qovur.#Sabzini ustiga tekis terib, suv va tuz solib 40 daqiqa qaynat.#Guruchni solib damla, qatlamlab suz.|Aralashtirmaslik — asosiy siri.
+Kovurma lagʻmon|u|1 soat|4|Oʻrtacha|Qaynatilgan xamir goʻsht va sabzavot bilan qovuriladi.|500 g lagʻmon xamiri;300 g goʻsht;bulgʻor qalampiri;pomidor;piyoz;sarimsoq#Xamirni qaynatib suzib ol.#Goʻsht va sabzavotlarni kuchli olovda qovur.#Lagʻmonni qoʻshib 5 daqiqa qovur.|Olov kuchli boʻlsin.
+Tandir goʻsht|u|3 soat|6|Qiyin|Ziravorlab yopiq idishda pishirilgan yumshoq goʻsht.|2 kg qoʻy goʻshti;zira;kashnich urugʻi;tuz;qora murch#Goʻshtni ziravorlab 2 soat qoldir.#Qozonga panjara qoʻyib, tagiga suv quy va goʻshtni ter.#Zich yopib past olovda 2.5 soat dimla.|Qopqoqni tez-tez ochma.
+Qovurdoq|u|1.5 soat|5|Oson|Goʻsht va kartoshkaning oʻz yogʻida qovurilgani.|800 g goʻsht;1 kg kartoshka;200 g dumba yogʻi;2 piyoz;zira, tuz#Yogʻni eritib goʻshtni qizart.#Piyoz va ziravor qoʻshib dimla.#Kartoshkani solib yumshaguncha pishir.|Kartoshkani katta toʻgʻra.
+Hasip|u|2 soat|6|Qiyin|Guruch va goʻsht toʻldirilgan uy kolbasasi.|tozalangan ichak;300 g goʻsht;300 g oʻpka;200 g guruch;2 piyoz;zira, tuz#Masalliqlarni mayda toʻgʻrab aralashtir.#Ichakni boʻsh toʻldirib bogʻla.#Teshib, past olovda 1.5 soat qaynat.|Ichak yaxshi tozalanganiga ishonch hosil qil.
+Halim|u|8 soat|10|Qiyin|Bugʻdoy va goʻshtdan uzoq pishiriladigan quyuq taom.|1 kg bugʻdoy;1 kg mol goʻshti;suv;tuz;dolchin;sariyogʻ#Bugʻdoyni bir kecha ivit.#Goʻsht bilan past olovda uzoq qaynat.#Ezib, choʻzilguncha kovla va yogʻ quy.|Tagi olmasligi uchun kovlab tur.
+Goʻja oshi|u|3 soat|6|Oʻrtacha|Oqlangan joʻxori yoki bugʻdoyli qatiqli oshi.|300 g oqlangan bugʻdoy;300 g goʻsht;piyoz;qatiq;koʻkat;tuz#Bugʻdoyni ivit.#Goʻsht shoʻrvasida yumshaguncha qaynat.#Qatiq va koʻkat bilan tort.|Yozda sovuq holda ham mazali.
+Tuxum barak|u|1 soat|4|Oʻrtacha|Tuxumli suyuq qiyma solingan Xorazm baraki.|400 g un;6 tuxum;100 ml sut;sariyogʻ;tuz#Xamir qorib yupqa yoy, xaltacha yasa.#Tuxum, sut va tuzni aralashtirib ichiga quy.#Darhol qaynoq suvda 5 daqiqa qaynat.|Ogʻzini mahkam yop.
+Shivit oshi|u|1.5 soat|4|Oʻrtacha|Ukropli yashil Xiva lagʻmoni.|500 g un;katta bogʻ ukrop;tuxum;goʻsht;kartoshka;qatiq#Ukrop sharbatida xamir qor.#Yupqa kesib qaynat.#Goʻshtli sabzavot qaylasi va qatiq bilan tort.|Ukropni mayda ezsang, rangi toʻq chiqadi.
+Kovatok shoʻrva|u|1 soat|4|Oson|Mayda koʻftali tiniq shoʻrva.|400 g qiyma;2 kartoshka;sabzi;piyoz;koʻkat;tuz#Piyoz va sabzini qaynat.#Qiymadan koʻftacha yasab sol.#Kartoshka qoʻshib pishguncha qaynat.|Koʻpigini olib tur.
+Ovqat barg|u|1 soat|4|Oson|Goʻshtli, barg shaklidagi xamirli taom.|400 g un;1 tuxum;400 g goʻsht;piyoz;pomidor;tuz#Xamirni yoyib kvadrat kes.#Goʻshtli qayla tayyorla.#Xamirni qaynatib, ustiga qayla quy.|Xamirlar yopishmasin deb bittalab sol.
+Tovuq kabob|u|1 soat|4|Oson|Qatiqda marinadlangan yumshoq tovuq shashligi.|1 kg tovuq;200 g qatiq;piyoz;sarimsoq;paprika;tuz#Tovuqni boʻlaklab 3 soat marinadla.#Sixga ter.#Choʻgʻda aylantirib ichi toʻliq pishguncha qovur.|Ichida pushti joy qolmasin.
+Koʻza shoʻrva|u|3 soat|4|Oʻrtacha|Sopol koʻzada dimlangan shoʻrva.|600 g goʻsht;noʻxat;kartoshka;sabzi;piyoz;zira, tuz#Masalliqlarni koʻzalarga qatlamla.#Suv quyib ogʻzini yop.#180°C duxovkada 2.5 soat pishir.|Sovuq koʻzani sovuq duxovkaga qoʻy.
+Achchiq-chuchuk|u|10 daqiqa|4|Oson|Palov yonidagi yupqa toʻgʻralgan salat.|4 pomidor;1 piyoz;achchiq qalampir;rayhon;tuz#Piyozni yupqa toʻgʻrab tuzlab yuv.#Pomidorni yupqa kes.#Aralashtirib darhol tort.|Oʻtkir pichoq ishlat.
+Suzmali bodring salati|u|10 daqiqa|3|Oson|Tetiklantiruvchi yozgi gazak.|3 bodring;200 g suzma;sarimsoq;ukrop;tuz#Bodringni toʻgʻra.#Suzma va sarimsoqni aralashtir.#Birlashtirib ukrop sep.|Tuzni tortishdan oldin sol.
+Obi non|u|2.5 soat|6 dona|Oʻrtacha|Oddiy xamirdan yopiladigan uy noni.|1 kg un;600 ml iliq suv;10 g quruq xamirturush;20 g tuz;sedana#Xamir qorib 1.5 soat oshir.#Zuvala yasab oʻrtasiga chekich ur.#240°C da 15–18 daqiqa yop.|Duxovkaga suvli idish qoʻy.
+Boʻgʻirsoq|u|1 soat|8|Oson|Yogʻda pishirilgan yumaloq xamir.|500 g un;2 tuxum;200 ml sut;xamirturush;tuz;yogʻ#Xamir qorib oshir.#Mayda boʻlaklarga kes.#Qizigan yogʻda tillarang boʻlguncha pishir.|Yogʻ oʻta qizib ketmasin.
+Kartoshka pyure|e|35 daqiqa|4|Oson|Mayin sariyogʻli garnir.|1 kg kartoshka;150 ml sut;60 g sariyogʻ;tuz#Kartoshkani tuzli suvda qaynat.#Suzib ez.#Issiq sut va yogʻ qoʻshib koʻpirt.|Blender ishlatma, yopishqoq boʻladi.
+Zamburugʻli krem-shoʻrva|e|45 daqiqa|4|Oson|Qaymoqli quyuq shoʻrva.|500 g shampinyon;piyoz;200 ml qaymoq;kartoshka;sariyogʻ;tuz#Piyoz va zamburugʻni qovur.#Kartoshka va suv bilan qaynat.#Blenderda maydalab qaymoq qoʻsh.|Qaymoq qoʻshgach qaynatma.
+Minestrone|e|1 soat|6|Oson|Italyancha sabzavotli shoʻrva.|sabzi;selderey;piyoz;pomidor;loviya;mayda makaron;zaytun moyi#Sabzavotlarni moyda dimla.#Pomidor va suv qoʻshib qaynat.#Loviya va makaronni sol.|Parmezan bilan tort.
+Gazpacho|e|20 daqiqa|4|Oson|Ispancha sovuq pomidor shoʻrvasi.|1 kg pomidor;bodring;qalampir;sarimsoq;zaytun moyi;sirka;tuz#Sabzavotlarni toʻgʻra.#Blenderda maydala.#2 soat sovit.|Pishgan pomidor tanla.
+Fettuchini Alfredo|e|25 daqiqa|3|Oson|Qaymoq va parmezanli pasta.|300 g fettuchini;200 ml qaymoq;80 g parmezan;sariyogʻ;murch#Pastani qaynat.#Yogʻ va qaymoqni isit.#Pasta va pishloqni aralashtir.|Pasta suvidan ozgina qoʻsh.
+Penne arrabbiata|e|30 daqiqa|3|Oson|Achchiq pomidor qaylali pasta.|300 g penne;400 g pomidor;sarimsoq;achchiq qalampir;zaytun moyi#Sarimsoq va qalampirni qovur.#Pomidor qoʻshib 15 daqiqa qaynat.#Penne bilan aralashtir.|Rayhon bilan beza.
+Nyokki|e|1 soat|4|Oʻrtacha|Kartoshkali italyan chuchvarasi.|800 g kartoshka;200 g un;tuxum;tuz#Kartoshkani pishirib ez.#Un va tuxum qoʻshib mayda kes.#Suv yuziga chiqquncha qaynat.|Xamirni ortiqcha qorma.
+Kiyev kotleti|e|1 soat|4|Qiyin|Ichida sariyogʻ erigan tovuq kotleti.|4 tovuq filesi;100 g sariyogʻ;ukrop;un;tuxum;suxari#Yogʻni koʻkat bilan muzlat.#Fileni yupqalab yogʻni oʻra.#Ikki marta panirovkalab qovur, duxovkada yetkaz.|Choklari mahkam boʻlsin.
+Tovuqli jyulyen|e|40 daqiqa|4|Oson|Pishloq ostidagi zamburugʻli tovuq.|300 g tovuq;300 g zamburugʻ;piyoz;200 ml qaymoq;pishloq#Tovuqni qaynatib toʻgʻra.#Piyoz va zamburugʻni qovur, qaymoq qoʻsh.#Pishloq sepib 200°C da 10 daqiqa pishir.|Kichik idishlarda tort.
+Kartoshka drani|e|30 daqiqa|4|Oson|Qirilgan kartoshka quymoqlari.|700 g kartoshka;piyoz;tuxum;2 qoshiq un;yogʻ;tuz#Kartoshkani qirib suvini siq.#Qolganini aralashtir.#Ikki tomonini qizart.|Smetana bilan tort.
+Kapreze salati|e|10 daqiqa|2|Oson|Pomidor va motsarellali italyan gazagi.|2 pomidor;150 g motsarella;rayhon;zaytun moyi;tuz#Pomidor va pishloqni halqa kes.#Navbatma-navbat ter.#Moy va rayhon bilan beza.|Xona haroratida tort.
+Vinegret|e|1 soat|5|Oson|Lavlagili sabzavot salati.|2 lavlagi;3 kartoshka;2 sabzi;tuzlangan bodring;koʻk noʻxat;yogʻ#Ildizmevalarni qaynat.#Mayda toʻgʻra.#Yogʻ bilan aralashtir.|Lavlagini avval alohida yogʻla.
+Omlet|e|10 daqiqa|1|Oson|Fransuzcha yumshoq omlet.|3 tuxum;sariyogʻ;tuz;koʻkat#Tuxumni chayqat.#Yogʻli tovaga quyib kovla.#Buklab tort.|Past olovda pishir.
+Sarimsoqli brusketta|e|20 daqiqa|4|Oson|Qarsildoq nonli gazak.|baget;2 pomidor;sarimsoq;rayhon;zaytun moyi#Nonni qovurib sarimsoq surt.#Pomidorni mayda toʻgʻra.#Ustiga qoʻyib moy quy.|Darhol tort.
+Burger|e|35 daqiqa|4|Oson|Uyda tayyorlanadigan goʻshtli burger.|500 g mol qiymasi;4 bulochka;pishloq;pomidor;salat bargi;sous#Qiymadan kotlet yasa.#Har tomonini 4–5 daqiqa toʻliq pishguncha qovur.#Bulochkaga qatlamla.|Kotlet oʻrtasini biroz chuqur qil.
+Sumalak|s|24 soat|30|Qiyin|Undirilgan bugʻdoydan Navroʻz shirinligi.|1 kg bugʻdoy;5 kg un;1 l yogʻ;suv#Bugʻdoyni 3–4 kun undirib, maydalab sharbatini ol.#Qozonda yogʻ, un va sharbatni kovla.#Toʻxtovsiz uzoq qaynatib, bir kecha damla.|Tagiga mayda toshlar solinsa, olmaydi.
+Nisholda|s|1 soat|10|Oʻrtacha|Ramazonning oppoq koʻpikli shirinligi.|500 g shakar;3 tuxum oqi;yetmak ildizi damlamasi yoki vanil;limon kislotasi#Shakardan quyuq qiyom qaynat.#Oqlarni qattiq koʻpirt.#Qiyomni ingichka quyib koʻpirtirishda davom et.|Yangi tuxum ishlat va qiyomni qaynoq quy.
+Novvot|s|3 kun|10|Oʻrtacha|Ip ustida oʻsadigan shakar kristallari.|1 kg shakar;400 ml suv;ip;limon sharbati#Qiyomni quyuqlashguncha qaynat.#Ip tortilgan idishga quy.#Qimirlatmay 3 kun qoldir.|Idishni chayqatma.
+Parvarda|s|1 soat|10|Qiyin|Unga belangan milliy konfet.|500 g shakar;150 ml suv;limon kislotasi;un#Qiyomni qattiq sharik bosqichigacha qaynat.#Iliq massani oqarguncha choʻz.#Kesib unga bela.|Qaynoq qiyomdan ehtiyot boʻl.
+Bodringcha (orzu)|s|1 soat|8|Oson|Qarsildoq yogʻli pishiriq.|3 tuxum;400 g un;shakar;yogʻ;kukun shakar#Xamir qorib yupqa yoy.#Tasmalarni buklab shakl ber.#Yogʻda pishirib kukun sep.|Xamir juda yupqa boʻlsin.
+Pashmak|s|1.5 soat|10|Qiyin|Tola-tola choʻziladigan holva.|500 g shakar;250 g un;150 g sariyogʻ;limon sharbati#Unni yogʻda qovur.#Qiyomni qaynatib choʻzib oqart.#Un ichida tola boʻlguncha choʻz.|Ikki kishi boʻlib choʻzish oson.
+Qaymoqli trubochka|s|1 soat|10|Oʻrtacha|Kremli qatlama naychalar.|500 g qatlama xamir;200 ml qaymoq;kukun shakar;tuxum#Xamirni tasma qilib qolipga oʻra.#200°C da qizart.#Sovigach krem bilan toʻldir.|Iliq holda krem solma.
+Oreshki|s|1.5 soat|12|Oʻrtacha|Quyultirilgan sutli yongʻoqchalar.|300 g un;150 g sariyogʻ;2 tuxum;shakar;qaynatilgan quyultirilgan sut#Xamir qor.#Qolipda yarimtaliklarni pishir.#Krem solib juftla.|Sharchalar bir xil boʻlsin.
+Kartoshka pirojnoe|s|30 daqiqa|8|Oson|Pishirmasdan tayyorlanadigan shirinlik.|300 g pechene;100 g sariyogʻ;150 g quyultirilgan sut;kakao#Pechenini maydala.#Hammasini qor.#Shakl berib sovit.|Yongʻoq qoʻshsang ham boʻladi.
+Muravyenik|s|1.5 soat|10|Oson|Chumoli uyasi shaklidagi tort.|400 g un;200 g sariyogʻ;tuxum;shakar;quyultirilgan sut#Xamirni qirgʻichdan oʻtkazib pishir.#Maydalab krem bilan aralashtir.#Tepalik qilib sovit.|Bir kecha tursin.
+Praga torti|s|2.5 soat|10|Qiyin|Uch xil shokoladli qatlam.|6 tuxum;150 g shakar;100 g un;kakao;sariyogʻ;quyultirilgan sut;shokolad#Kakaoli biskvit pishir.#Uchga boʻlib krem surt.#Shokolad glazuri quy.|Biskvit 6 soat dam olsin.
+Qulupnayli cheesecake (pishirilmagan)|s|5 soat|8|Oson|Muzlatkichda qotadigan tort.|200 g pechene;80 g sariyogʻ;500 g krem-pishloq;200 ml qaymoq;jelatin;qulupnay#Pechenidan asos yasa.#Kremni koʻpirtirib jelatin qoʻsh.#4 soat sovitib qulupnay ter.|Jelatinni qaynatma.
+Makaron (fransuz)|s|2 soat|20 dona|Qiyin|Bodom unidan nozik pirojnoe.|100 g bodom uni;180 g kukun shakar;3 tuxum oqi;50 g shakar;ganash#Oqlarni shakar bilan koʻpirt.#Unni ehtiyotlab qoʻshib doira siq.#30 daqiqa quritib 150°C da 15 daqiqa pishir.|Tarozida aniq oʻlcha.
+Kruassan|s|12 soat|8 dona|Qiyin|Qat-qat sariyogʻli fransuz pishirigʻi.|500 g un;280 g sariyogʻ;xamirturush;sut;shakar;tuz#Xamir qorib sovit.#Yogʻni oʻrab 3 marta buklab yoy.#Oʻrab oshir, 200°C da pishir.|Yogʻ sovuq boʻlsin.
+Sinnabon|s|3 soat|9|Oʻrtacha|Dolchinli shirin rulet bulochka.|500 g un;sut;xamirturush;sariyogʻ;jigarrang shakar;dolchin;krem-pishloq#Xamirni oshir.#Dolchinli yogʻ surtib oʻrab kes.#180°C da 25 daqiqa pishirib krem surt.|Ip bilan kessang, ezilmaydi.
+Asalli pishirilgan olma|s|50 daqiqa|4|Oson|Asal va yongʻoqli pishirilgan olma.|4 olma;yongʻoq;asal;mayiz;dolchin#Olma oʻzagini ol.#Ichiga aralashma sol.#180°C da 30 daqiqa pishir.|Qattiqroq olma tanla.
+Kish Loren|e|1 soat|6|Oʻrtacha|Fransuzcha ochiq tuxumli pirog.|250 g qum xamir;150 g dudlangan tovuq yoki mol goʻshti;3 tuxum;200 ml qaymoq;pishloq#Xamirni qolipga yoyib 10 daqiqa pishir.#Goʻshtni ter, tuxum-qaymoq aralashmasini quy.#180°C da 30 daqiqa pishir.|Iliq holda kes.`.split('\n').map((l,i)=>{const a=l.split('|'),q=a[6].split('#');return{id:i,n:a[0],c:a[1],t:a[2],s:a[3],l:a[4],d:a[5],g:q[0].split(';').map(x=>x.trim()),p:q.slice(1).map(x=>x.trim()),k:a[7]}});
 const CU={u:'Oʻzbek taomi',e:'Yevropa taomi',s:'Shirinlik va tort'},nz=s=>String(s).toLowerCase().replace(/[ʻʼ'’‘`]/g,'');
 /* ---- Taom rasmlari: har bir taom uchun alohida animatsion SVG ---- */
 const E=(x,y,a,b,f,o='')=>`<ellipse cx="${x}" cy="${y}" rx="${a}" ry="${b}" fill="${f}" ${o}/>`,
@@ -5554,13 +5724,14 @@ IMG['Limonli tart']=()=>TT('#f6d84a',E(60,72,40,17,'none','stroke="#fff3a0" stro
 IMG['Qovoq pirogi']=()=>PI('#e8943a',E(60,70,30,14,'#f0a850')+M([0,1,2,3,4,5,6,7],i=>Pa(`M${(60+Math.cos(i*.785)*34).toFixed(1)} ${(70+Math.sin(i*.785)*16).toFixed(1)}l3-4 3 4z`,'#b8742f')));
 IMG['Meva tarti']=()=>TT('#fff3d6',BR('#c0243a',[[44,66],[56,62],[70,64],[50,74],[64,72],[76,72]])+C(60,68,3.2,'#6a3a8f')+M([[48,70],[72,68]],([x,y])=>C(x,y,3.2,'#7ac04a')));
 for(let i=50;i<100;i++)A[i]=IMG[R[i].n]||(()=>PL());
+[0,0,1,10,10,13,19,18,8,1,4,1,9,4,32,22,15,16,47,34,30,34,25,28,31,37,36,45,32,40,44,41,48,94,90,91,99,16,94,80,73,89,59,55,51,70,76,82,75,78].forEach((k,j)=>A[100+j]=A[k]);
 }
 
 const art=i=>`<svg viewBox="0 0 120 120" aria-hidden="true">${A[i]()}</svg>`;
 
 FXI.rz='<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><g class="fl"><path d="M7 14.5a3.5 3.5 0 0 1-.6-6.9 4.5 4.5 0 0 1 8.4-1 3.8 3.8 0 0 1 2.3 7.2"/><path d="M7 14.5V20h10v-5.5"/><path d="M7 17.5h10"/></g></svg>';
 const st=document.createElement('style');st.textContent='.rzt{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:12px}.rzt input{flex:1;min-width:220px;padding:13px 16px;border-radius:14px;border:1px solid var(--line);background:var(--surf);color:var(--ink);font:inherit}.rzf{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px;align-items:center}.rzf button{padding:10px 16px;border-radius:99px;border:1px solid var(--line);background:var(--surf);color:var(--ink);font:600 14px var(--sans);cursor:pointer}.rzf button.on{background:var(--acc);color:#fff;border-color:var(--acc)}.rzcn{margin-left:auto;font-size:13px;color:var(--mute)}.rzg{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px}.rzc{display:flex;flex-direction:column;gap:8px;text-align:left;padding:16px;border-radius:20px;border:1px solid var(--line);background:var(--surf);color:var(--ink);font:inherit;cursor:pointer;box-shadow:0 10px 24px var(--sh);transition:transform .2s,border-color .2s}.rzc:hover{transform:translateY(-5px);border-color:var(--acc)}.rzc b{font:700 19px/1.25 var(--serif)}.rzc p{font-size:13.5px;line-height:1.45;color:var(--mute);margin:0}.rzm{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto}.rzm i{font-style:normal;font-size:12px;font-weight:600;padding:4px 9px;border-radius:99px;background:color-mix(in srgb,var(--rc) 16%,transparent);color:var(--ink)}.rzno{text-align:center;color:var(--mute);padding:40px 10px;grid-column:1/-1}.rzd{max-width:900px;margin:0 auto}.rzbk{margin-bottom:16px}.rzhd{display:flex;gap:18px;align-items:center;padding:22px;border-radius:22px;border:1px solid var(--line);background:linear-gradient(135deg,color-mix(in srgb,var(--rc) 22%,var(--surf)),var(--surf));box-shadow:0 14px 34px var(--sh);margin-bottom:18px}.rzhd h3{font:700 clamp(24px,4.5vw,34px)/1.2 var(--serif);margin:0 0 6px}.rzhd p{color:var(--mute);margin:0 0 10px}.rzcol{display:grid;grid-template-columns:1fr 1.5fr;gap:18px;align-items:start}.rzbx{background:var(--surf);border:1px solid var(--line);border-radius:20px;padding:20px;box-shadow:0 10px 24px var(--sh)}.rzbx h4{font:700 20px var(--serif);margin:0 0 12px}.rzing{list-style:none;padding:0;margin:0}.rzing li{display:flex;gap:10px;align-items:flex-start;padding:9px 0;border-bottom:1px dashed var(--line);cursor:pointer;line-height:1.45}.rzing li:last-child{border:0}.rzing li::before{content:"";flex:none;width:18px;height:18px;margin-top:2px;border-radius:6px;border:2px solid var(--acc)}.rzing li.d{color:var(--mute);text-decoration:line-through}.rzing li.d::before{background:var(--acc);box-shadow:inset 0 0 0 3px var(--surf)}.rzst{list-style:none;counter-reset:rz;padding:0;margin:0;display:grid;gap:12px}.rzst li{counter-increment:rz;display:grid;grid-template-columns:34px 1fr;gap:12px;line-height:1.6}.rzst li::before{content:counter(rz);width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:var(--acc);color:#fff;font:700 15px var(--serif)}.rzk{margin-top:16px;padding:14px 16px;border-radius:14px;background:color-mix(in srgb,var(--gold) 18%,var(--surf));border:1px solid var(--line);line-height:1.55}.rza{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}@media(max-width:760px){.rzcol{grid-template-columns:1fr}.rzhd{flex-direction:column;align-items:flex-start;gap:10px;padding:18px}.rzg{grid-template-columns:1fr}.rzcn{margin-left:0;width:100%}}';document.head.appendChild(st);const st2=document.createElement('style');st2.textContent='@keyframes raSt{0%{opacity:0;transform:translateY(8px)}35%{opacity:.9}100%{opacity:0;transform:translateY(-16px)}}@keyframes raBob{50%{transform:translateY(-1.8px)}}@keyframes raWob{0%,100%{transform:scale(1,1)}25%{transform:scale(1.04,.96)}50%{transform:scale(.97,1.04)}75%{transform:scale(1.03,.98)}}@keyframes raFl{0%{opacity:.45}100%{opacity:1}}@keyframes raSpin{to{transform:rotate(360deg)}}@keyframes raSp{0%,100%{transform:scale(0);opacity:0}50%{transform:scale(1);opacity:1}}.ra-st{animation:raSt 2.8s ease-in-out infinite;transform-box:fill-box;filter:drop-shadow(0 0 1px rgba(0,0,0,.35))}.ra-bob{animation:raBob 2.4s ease-in-out infinite}.ra-wob{animation:raWob 2.2s ease-in-out infinite}.ra-fl{animation:raFl .8s ease-in-out infinite alternate}.ra-spin{animation:raSpin 20s linear infinite}.ra-sp{animation:raSp 2.6s ease-in-out infinite;transform-box:fill-box;transform-origin:center}@media(prefers-reduced-motion:reduce){.ra-st,.ra-bob,.ra-wob,.ra-fl,.ra-spin,.ra-sp{animation:none}}.rze{display:grid;place-items:center;overflow:hidden;background:linear-gradient(160deg,hsl(var(--h) 55% 84%),hsl(calc(var(--h) + 28) 55% 76%))}.rzc .rze{width:100%;height:136px;border-radius:14px}.rze svg{width:128px;height:128px;transition:transform .3s}.rzc:hover .rze svg{transform:scale(1.08) rotate(-2deg)}.rzc:hover .ra-st{animation-duration:1.8s}.rzhd .rze{flex:none;width:156px;height:156px;border-radius:20px}.rzhd .rze svg{width:146px;height:146px}.rzi{width:12px;height:12px;vertical-align:-1px;margin-right:4px}:root[data-theme="dark"] .rze{background:linear-gradient(160deg,hsl(var(--h) 28% 30%),hsl(calc(var(--h) + 28) 28% 22%))}@media(prefers-color-scheme:dark){:root:not([data-theme="light"]) .rze{background:linear-gradient(160deg,hsl(var(--h) 28% 30%),hsl(calc(var(--h) + 28) 28% 22%))}}@media(max-width:760px){.rzhd .rze{width:100%}}';document.head.appendChild(st2);
-const P=F.mkP('rz','Taom retseptlari','100 ta retsept: oʻzbek va yevropa taomlari, shirinliklar va tortlar. Nomi yoki masalliq boʻyicha qidiring, taomni bosing — masalliqlar va tayyorlash usuli bosqichma-bosqich chiqadi.','<div id="rzl"><div class="rzt"><input id="rzq" type="search" placeholder="Taom nomi yoki masalliq boʻyicha qidiring…" autocomplete="off" aria-label="Taom qidirish"></div><div class="rzf" id="rzf"><button data-f="all" class="on">Hammasi</button><button data-f="u">Oʻzbek taomlari</button><button data-f="e">Yevropa taomlari</button><button data-f="s">Shirinliklar va tortlar</button><span class="rzcn" id="rzcn"></span></div><div class="rzg" id="rzg"></div></div><div class="rzd" id="rzd" hidden></div>');F.NEW.push('rz');
+const P=F.mkP('rz','Taom retseptlari','150 ta retsept: oʻzbek va yevropa taomlari, shirinliklar va tortlar. Nomi yoki masalliq boʻyicha qidiring, taomni bosing — masalliqlar va tayyorlash usuli bosqichma-bosqich chiqadi.','<div id="rzl"><div class="rzt"><input id="rzq" type="search" placeholder="Taom nomi yoki masalliq boʻyicha qidiring…" autocomplete="off" aria-label="Taom qidirish"></div><div class="rzf" id="rzf"><button data-f="all" class="on">Hammasi</button><button data-f="u">Oʻzbek taomlari</button><button data-f="e">Yevropa taomlari</button><button data-f="s">Shirinliklar va tortlar</button><span class="rzcn" id="rzcn"></span></div><div class="rzg" id="rzg"></div></div><div class="rzd" id="rzd" hidden></div>');F.NEW.push('rz');
 const IC={t:'<svg class="rzi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>',p:'<svg class="rzi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c0-4 3-6 6.500-6s6.500 2 6.500 6"/><circle cx="17" cy="9" r="2.5"/><path d="M17 14c3 0 4.500 2 4.500 5"/></svg>'};
 let cur='all';
 const card=x=>'<button class="rzc" data-i="'+x.id+'" style="--rc:'+(x.c==='u'?'var(--acc)':x.c==='s'?'#d6479a':'var(--gold)')+'"><span class="rze" style="--h:'+(x.id*37%360)+'">'+art(x.id)+'</span><b>'+ES(x.n)+'</b><p>'+ES(x.d)+'</p><span class="rzm"><i>'+CU[x.c]+'</i><i>'+IC.t+ES(x.t)+'</i><i>'+ES(x.l)+'</i></span></button>';
@@ -5575,7 +5746,144 @@ function show(i){const x=R[i],d=$('#rzd');$('#rzl').hidden=true;d.hidden=false;d
 $('#rzq').addEventListener('input',list);
 $('#rzf').querySelectorAll('button').forEach(b=>b.onclick=()=>{cur=b.dataset.f;$('#rzf').querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));list()});
 P.addEventListener('opened',()=>{$('#rzd').hidden=true;$('#rzl').hidden=false;list()});list();
-const pb=document.createElement('button');pb.className='pc';pb.style.setProperty('--c','#c2622d');pb.innerHTML='<div class="art em">'+FXI.rz+'</div><h3>Taom retseptlari</h3><p>100 ta taom, shirinlik va tort retsepti: qidiring va oching</p><span class="go">Ochish <svg class="i"><use href="#ar"/></svg></span>';pb.onclick=()=>F.openN('rz');document.querySelectorAll('.portals')[0].appendChild(pb);
+const pb=document.createElement('button');pb.className='pc';pb.style.setProperty('--c','#c2622d');pb.innerHTML='<div class="art em">'+FXI.rz+'</div><h3>Taom retseptlari</h3><p>150 ta taom, shirinlik va tort retsepti: qidiring va oching</p><span class="go">Ochish <svg class="i"><use href="#ar"/></svg></span>';pb.onclick=()=>F.openN('rz');document.querySelectorAll('.portals')[0].appendChild(pb);
+})();
+</script>
+<style>
+#fxbar{position:fixed;left:0;top:0;height:4px;width:100%;transform-origin:0 50%;transform:scaleX(0);background:linear-gradient(90deg,#e63946,#ffd34d,#2ecc71,#3aa0ff,#b36bff);z-index:9999;pointer-events:none}
+#fxaur{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:0}
+#fxaur i{position:absolute;width:48vmax;height:48vmax;border-radius:50%;opacity:.2;background:radial-gradient(circle,var(--c),transparent 68%);animation:fxdr 18s ease-in-out infinite alternate}
+@keyframes fxdr{to{translate:22vw 16vh;scale:1.3}}
+.hero h1{animation:fxglow 3.5s ease-in-out infinite}
+@keyframes fxglow{50%{text-shadow:0 0 26px color-mix(in srgb,var(--acc) 55%,transparent)}}
+.hd h2::after{content:"";display:block;height:4px;margin:8px auto 0;width:60px;border-radius:9px;background:linear-gradient(90deg,var(--acc),var(--gold),var(--acc));background-size:200% 100%;animation:fxline 2.5s linear infinite}
+@keyframes fxline{to{background-position:200% 0}}
+.fxsp{position:relative}
+.fxsp::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;transition:opacity .3s;background:radial-gradient(240px circle at var(--mx,50%) var(--my,50%),rgba(255,255,255,.28),transparent 60%)}
+.fxsp:hover::after{opacity:1}
+.pc:hover .art,.ac:hover i{animation:fxjig .7s ease}
+@keyframes fxjig{25%{rotate:-6deg;scale:1.08}55%{rotate:5deg}80%{rotate:-2deg}}
+.fxrp,.fxst{position:fixed;pointer-events:none;z-index:9998;border-radius:50%}
+.noanim #fxaur,.noanim #fxbar{display:none}
+.noanim .hero h1,.noanim .hd h2::after,.noanim .pc .art,.noanim .ac i{animation:none}
+@media(prefers-reduced-motion:reduce){#fxaur,#fxbar{display:none}.hero h1,.hd h2::after,.pc:hover .art,.ac:hover i{animation:none}}
+</style>
+<script>
+(()=>{
+const off=()=>matchMedia('(prefers-reduced-motion:reduce)').matches||!!document.querySelector('.noanim');
+const mk=(t,p)=>{const e=document.createElement(t);p.appendChild(e);return e};
+const bar=mk('div',document.body);bar.id='fxbar';
+const aur=mk('div',document.body);aur.id='fxaur';
+[['#e63946','-12vmax','-10vmax'],['#3aa0ff','60vw','20vh'],['#ffd34d','15vw','65vh']].forEach((b,i)=>{const e=mk('i',aur);e.style.cssText='--c:'+b[0]+';left:'+b[1]+';top:'+b[2]+';animation-delay:-'+i*6+'s'});
+addEventListener('scroll',()=>{const h=document.documentElement;bar.style.transform='scaleX('+(h.scrollTop/Math.max(1,h.scrollHeight-innerHeight))+')'},{passive:true});
+/* paydo boʻlish animatsiyasi: kontent hech qachon yashirin qolmaydi */
+const CARD='.pc,.ac,.rzc,.kb,.bk,.wc';
+const io=new IntersectionObserver(es=>{let n=0;es.forEach(e=>{if(!e.isIntersecting)return;io.unobserve(e.target);if(off())return;e.target.animate([{opacity:0,translate:'0 36px',scale:.92},{opacity:1,translate:'0 0',scale:1}],{duration:650,delay:Math.min(n++,8)*70,easing:'cubic-bezier(.2,.9,.3,1.3)',fill:'backwards'})})});
+const seen=new WeakSet(),scan=()=>document.querySelectorAll(CARD+',.hd').forEach(e=>{if(seen.has(e))return;seen.add(e);io.observe(e);if(e.matches('.pc,.ac,.rzc,.wc'))e.classList.add('fxsp')});
+let q=0;new MutationObserver(()=>{if(!q)q=requestAnimationFrame(()=>{q=0;scan()})}).observe(document.body,{childList:true,subtree:true});scan();
+/* 3D egilish va yorugʻlik */
+let last=null;
+addEventListener('pointermove',e=>{if(e.pointerType!=='mouse')return;const c=e.target.closest&&e.target.closest('.fxsp');if(last&&last!==c)last.style.rotate='';last=c;
+ if(c&&!off()){const r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;c.style.setProperty('--mx',x*100+'%');c.style.setProperty('--my',y*100+'%');c.style.rotate=(.5-y)+' '+(x-.5)+' 0 7deg'}
+ const t=performance.now();if(!off()&&t-st>45){st=t;dot(e.clientX,e.clientY,(Math.random()-.5)*30,20+Math.random()*25,6,700)}},{passive:true});
+let st=0;
+const COL=['#e63946','#ffd34d','#2ecc71','#3aa0ff','#ff5fa2','#b36bff'];
+function dot(x,y,dx,dy,s,d){const e=mk('i',document.body);e.className='fxst';const c=COL[Math.random()*6|0];e.style.cssText='left:'+x+'px;top:'+y+'px;width:'+s+'px;height:'+s+'px;background:'+c+';box-shadow:0 0 8px '+c;e.animate([{translate:'0 0',opacity:1,scale:1},{translate:dx+'px '+dy+'px',opacity:0,scale:.2}],{duration:d,easing:'ease-out'}).onfinish=()=>e.remove()}
+/* bosilganda toʻlqin va uchqunlar */
+addEventListener('pointerdown',e=>{if(off()||!e.target.closest||!e.target.closest('button,.btn,'+CARD))return;
+ const r=mk('i',document.body);r.className='fxrp';r.style.cssText='left:'+(e.clientX-30)+'px;top:'+(e.clientY-30)+'px;width:60px;height:60px;border:3px solid var(--acc)';r.animate([{scale:.1,opacity:1},{scale:2.2,opacity:0}],{duration:550,easing:'ease-out'}).onfinish=()=>r.remove();
+ for(let i=0;i<14;i++){const a=i/14*6.283,d=40+Math.random()*45;dot(e.clientX,e.clientY,Math.cos(a)*d,Math.sin(a)*d,7,750)}},true);
+})();
+</script>
+<script>
+(()=>{
+const F=window.FXN;if(!F)return;const $=s=>document.querySelector(s),rn=n=>Math.random()*n|0;
+const st=document.createElement('style');st.textContent='.gm{max-width:440px;margin:0 auto;display:grid;gap:12px;justify-items:center;text-align:center}.gg{display:grid;gap:8px;width:100%}.gg button{aspect-ratio:1;min-width:0;border-radius:14px;border:1px solid var(--line);background:var(--surf);color:var(--ink);font:800 clamp(20px,7vw,34px) var(--sans);cursor:pointer;transition:transform .15s,filter .15s,background .2s}.gm canvas{width:100%;max-width:400px;border-radius:16px;background:#0f172a;touch-action:none}.gp{display:grid;grid-template-columns:repeat(3,64px);gap:6px}.gp button{height:52px;font-size:22px}@keyframes gpop{from{transform:scale(.5)}}.gg .n{animation:gpop .25s}';document.head.appendChild(st);
+const best=(k,v,low)=>{let b=null;try{b=JSON.parse(localStorage.getItem('fx_g_'+k))}catch(e){}if(v!=null&&(b==null||(low?v<b:v>b))){b=v;try{localStorage.setItem('fx_g_'+k,JSON.stringify(v))}catch(e){}}return b==null?'—':b};
+const game=(id,name,desc,col,html)=>{const P=F.mkP(id,name,desc,'<div class="gm"><b id="'+id+'m" aria-live="polite"></b>'+html+'<button class="btn" id="'+id+'n">Yangi oʻyin</button></div>');F.NEW.push(id);F.G.oyin[2].push([id,name,desc,col,FXI.gp]);return{P,m:t=>$('#'+id+'m').textContent=t,n:$('#'+id+'n')}};
+const cells=(el,n,cols)=>{el.style.gridTemplateColumns='repeat('+cols+',1fr)';el.innerHTML='<button type="button"></button>'.repeat(n);return[...el.children]};
+const swipe=(el,fn)=>{let x,y;el.style.touchAction='none';el.addEventListener('pointerdown',e=>{x=e.clientX;y=e.clientY});el.addEventListener('pointerup',e=>{const dx=e.clientX-x,dy=e.clientY-y;if(Math.hypot(dx,dy)<24)return;fn(Math.abs(dx)>Math.abs(dy)?(dx>0?1:3):(dy>0?2:0))})};
+const keys=(P,fn)=>addEventListener('keydown',e=>{const d=['ArrowUp','ArrowRight','ArrowDown','ArrowLeft'].indexOf(e.key);if(d<0||P.hidden)return;e.preventDefault();fn(d)});
+/* X-O */
+{const G=game('gxo','X-O','Kompyuterga qarshi 3×3','#2b7fd1','<div class="gg" id="xog" style="max-width:320px"></div>'),c=cells($('#xog'),9,3),W=['012','345','678','036','147','258','048','246'];let b,over,wait;
+const win=()=>W.find(w=>b[w[0]]&&b[w[0]]===b[w[1]]&&b[w[1]]===b[w[2]]);
+const put=(i,s)=>{b[i]=s;c[i].textContent=s;c[i].className='n';const w=win();if(w){over=1;[...w].forEach(k=>c[k].style.background='var(--gold)');G.m(s==='X'?'Siz yutdingiz! 🎉':'Kompyuter yutdi')}else if(b.every(x=>x)){over=1;G.m('Durang')}};
+const find=s=>b.findIndex((v,i)=>{if(v)return false;b[i]=s;const w=win();b[i]='';return w});
+const reset=()=>{clearTimeout(wait);wait=0;b=Array(9).fill('');over=0;c.forEach(x=>{x.textContent='';x.className='';x.style.background=''});G.m('Siz — X. Boshlang!')};
+c.forEach((x,i)=>x.onclick=()=>{if(over||wait||b[i])return;put(i,'X');if(over)return;wait=setTimeout(()=>{wait=0;let k=find('O');if(k<0)k=find('X');if(k<0||Math.random()<.15){const f=b.map((v,j)=>v?-1:j).filter(j=>j>=0);k=!b[4]?4:f[rn(f.length)]}put(k,'O')},350)});G.n.onclick=reset;reset()}
+/* 2048 */
+{const G=game('g2k','2048','Bir xil sonlarni birlashtiring (strelka yoki barmoq bilan suring)','#e0a030','<div class="gg" id="kg2"></div>'),c=cells($('#kg2'),16,4);let a,sc,fresh;
+const lines=d=>[0,1,2,3].map(i=>[0,1,2,3].map(j=>d===3?i*4+j:d===1?i*4+3-j:d===0?j*4+i:(3-j)*4+i));
+const add=()=>{const f=a.map((v,i)=>v?-1:i).filter(i=>i>=0);if(f.length){fresh=f[rn(f.length)];a[fresh]=Math.random()<.9?2:4}};
+const can=()=>[0,1,2,3].some(d=>lines(d).some(l=>l.some((k,j)=>j&&(a[k]===a[l[j-1]]&&a[k]||!a[l[j-1]]&&a[k]))));
+const draw=()=>{c.forEach((x,i)=>{const v=a[i];x.textContent=v||'';x.style.background=v?'hsl('+(50-Math.log2(v)*14)+' 85% '+(82-Math.log2(v)*3)+'%)':'';x.style.color=v?'#222':'';x.className=i===fresh?'n':''});G.m('Ochko: '+sc+' · Rekord: '+best('2048',sc)+(a.includes(2048)?' · 2048! 🏆':'')+(can()?'':' · Oʻyin tugadi'))};
+const move=d=>{let ch=0;lines(d).forEach(l=>{const v=l.map(k=>a[k]).filter(x=>x),o=[];for(let i=0;i<v.length;i++){if(v[i]===v[i+1]){o.push(v[i]*2);sc+=v[i]*2;i++}else o.push(v[i])}l.forEach((k,j)=>{const n=o[j]||0;if(a[k]!==n)ch=1;a[k]=n})});if(ch){add();draw()}};
+const reset=()=>{a=Array(16).fill(0);sc=0;add();add();draw()};keys(G.P,move);swipe($('#kg2'),move);G.n.onclick=reset;reset()}
+/* Ilon */
+{const G=game('gil','Ilon','Olmalarni yeng, devorga urilmang','#2e7d4f','<canvas id="ilc" width="400" height="400" style="box-shadow:0 0 0 3px #34d399,0 0 28px rgba(52,211,153,.45)"></canvas><div class="gp" id="ilp"><span></span><button class="btn o" data-d="0">↑</button><span></span><button class="btn o" data-d="3">←</button><button class="btn o" data-d="2">↓</button><button class="btn o" data-d="1">→</button></div>'),cv=$('#ilc'),x=cv.getContext('2d'),V=[[0,-1],[1,0],[0,1],[-1,0]],STEP=140;
+let s,prev,d,q,f,run=0,over=0,last=0,acc=0,raf=0,pt=[],gold=0;
+const sfx=n=>window.FXSND&&window.FXSND(n);
+const food=()=>{do f=[rn(20),rn(20)];while(s.some(p=>p[0]===f[0]&&p[1]===f[1]));gold=Math.random()<.15};
+const burst=(c,col)=>{for(let i=0;i<22;i++){const a=Math.random()*7,v=40+Math.random()*130;pt.push({x:c[0]*20+10,y:c[1]*20+10,vx:Math.cos(a)*v,vy:Math.sin(a)*v,l:1,c:col})}};
+const circle=(a,b,r,c)=>{x.fillStyle=c;x.beginPath();x.arc(a,b,r,0,7);x.fill()};
+const draw=(now,dt)=>{const k=run?acc/STEP:1;
+ const bg=x.createRadialGradient(200,200,40,200,200,300);bg.addColorStop(0,'#14352b');bg.addColorStop(1,'#07140f');x.fillStyle=bg;x.fillRect(0,0,400,400);
+ x.fillStyle='rgba(255,255,255,.035)';for(let i=0;i<20;i++)for(let j=i%2;j<20;j+=2)x.fillRect(i*20,j*20,20,20);
+ const fx=f[0]*20+10,fy=f[1]*20+10,r=8.5+Math.sin(now/180)*1.2,c=gold?'#ffd34d':'#ef4444';
+ x.shadowColor=c;x.shadowBlur=18;circle(fx,fy+1,r,c);x.shadowBlur=0;circle(fx-3,fy-2,2.4,'rgba(255,255,255,.7)');
+ x.strokeStyle='#8b5a2b';x.lineWidth=2;x.beginPath();x.moveTo(fx,fy-6);x.lineTo(fx+1,fy-12);x.stroke();x.fillStyle='#4ade80';x.beginPath();x.ellipse(fx+5,fy-10,5,2.6,-.5,0,7);x.fill();
+ const P=s.map((c,i)=>{const o=prev[i]||prev[prev.length-1];return[(o[0]+(c[0]-o[0])*k)*20+10,(o[1]+(c[1]-o[1])*k)*20+10]});
+ x.lineCap=x.lineJoin='round';x.shadowColor='#34d399';x.shadowBlur=12;
+ for(let i=P.length-1;i>0;i--){const t=i/P.length;x.strokeStyle='hsl('+(145+t*60)+' 75% '+(over?30:52-t*10)+'%)';x.lineWidth=18-t*9;x.beginPath();x.moveTo(P[i][0],P[i][1]);x.lineTo(P[i-1][0],P[i-1][1]);x.stroke();x.shadowBlur=0;if(i%2)circle(P[i][0],P[i][1],2.2-t,'rgba(255,255,255,.35)')}
+ const h=P[0],v=V[d],n=[-v[1],v[0]];
+ if(now%900<260){x.strokeStyle='#fb7185';x.lineWidth=2;x.beginPath();x.moveTo(h[0]+v[0]*9,h[1]+v[1]*9);x.lineTo(h[0]+v[0]*17,h[1]+v[1]*17);x.lineTo(h[0]+v[0]*21+n[0]*4,h[1]+v[1]*21+n[1]*4);x.moveTo(h[0]+v[0]*17,h[1]+v[1]*17);x.lineTo(h[0]+v[0]*21-n[0]*4,h[1]+v[1]*21-n[1]*4);x.stroke()}
+ circle(h[0],h[1],11,over?'#64748b':'#4ade80');
+ [1,-1].forEach(m=>{const a=h[0]+v[0]*3+n[0]*5*m,b=h[1]+v[1]*3+n[1]*5*m;circle(a,b,3.8,'#fff');circle(a+v[0]*1.4,b+v[1]*1.4,2,'#0f172a')});
+ pt=pt.filter(p=>(p.l-=dt*1.8)>0);pt.forEach(p=>{p.x+=p.vx*dt;p.y+=p.vy*dt;x.globalAlpha=p.l;circle(p.x,p.y,1+p.l*2.5,p.c)});x.globalAlpha=1;
+ if(over){x.fillStyle='rgba(0,0,0,.55)';x.fillRect(0,0,400,400);x.fillStyle='#fff';x.textAlign='center';x.font='800 34px sans-serif';x.fillText('Oʻyin tugadi',200,195);x.font='600 18px sans-serif';x.fillText('Ochko: '+score,200,228)}};
+let score=0;
+const tick=()=>{d=q;const h=[s[0][0]+V[d][0],s[0][1]+V[d][1]],eat=h[0]===f[0]&&h[1]===f[1];
+ const body=eat?s:s.slice(0,-1);
+ if(h.some(v=>v<0||v>19)||body.some(p=>p[0]===h[0]&&p[1]===h[1])){run=0;over=1;prev=s;burst(s[0],'#f87171');sfx('lose');return G.m('Oʻyin tugadi · Ochko: '+score+' · Rekord: '+best('ilon',score))}
+ prev=s;s=[h,...body];if(eat){score+=gold?3:1;burst(f,gold?'#ffd34d':'#f87171');sfx('eat');food();G.m('Ochko: '+score+' · Rekord: '+best('ilon',score))}};
+const loop=now=>{const dt=Math.min(.05,(now-last)/1000);last=now;if(G.P.hidden){raf=0;run=0;return}
+ if(run){acc+=dt*1000;const step=Math.max(75,STEP-score*2);while(run&&acc>=step){acc-=step;tick()}}draw(now,dt);raf=requestAnimationFrame(loop)};
+const wake=()=>{if(!raf){last=performance.now();raf=requestAnimationFrame(loop)}};
+const reset=()=>{s=[[8,10],[7,10],[6,10]];prev=s;d=q=1;run=over=score=acc=0;pt=[];food();G.m('Yoʻnalishni bosing · Oltin olma = 3 ochko');wake()};
+const turn=n=>{if(over)return;if(n!==(d+2)%4)q=n;if(!run){run=1;acc=0}wake()};
+keys(G.P,turn);swipe(cv,turn);$('#ilp').querySelectorAll('button').forEach(b=>b.onclick=()=>turn(+b.dataset.d));G.n.onclick=reset;G.P.addEventListener('opened',reset);reset()}
+/* Rangli xotira */
+{const G=game('gsi','Rangli ketma-ketlik','Ranglar tartibini eslab qoling','#8b5cf6','<div class="gg" id="sig" style="max-width:320px"></div>'),c=cells($('#sig'),4,2);let q=[],i=0,lock=1,run=0;
+['#e63946','#2ecc71','#3aa0ff','#ffd34d'].forEach((k,n)=>{c[n].style.background=k;c[n].style.filter='brightness(.6)';c[n].setAttribute('aria-label',['Qizil','Yashil','Koʻk','Sariq'][n])});
+const lit=n=>{c[n].style.filter='brightness(1.3)';c[n].style.transform='scale(.94)';setTimeout(()=>{c[n].style.filter='brightness(.6)';c[n].style.transform=''},300)},wait=ms=>new Promise(r=>setTimeout(r,ms));
+const next=async id=>{lock=1;q.push(rn(4));G.m('Bosqich '+q.length+' — kuzating');await wait(700);for(const n of q){if(id!==run||G.P.hidden)return;lit(n);await wait(550)}i=0;lock=0;G.m('Endi siz takrorlang')};
+c.forEach((b,n)=>b.onclick=()=>{if(lock)return;lit(n);if(q[i]!==n){lock=1;return G.m('Xato! Natija: '+(q.length-1)+' · Rekord: '+best('simon',q.length-1))}if(++i===q.length)next(run)});
+G.n.onclick=()=>{q=[];next(++run)};G.P.addEventListener('opened',()=>{run++;q=[];lock=1;G.m('«Yangi oʻyin» ni bosing')})}
+/* Krtni tut */
+{const G=game('gkr','Sichqonni tut','30 soniyada koʻproq sichqon tuting','#c2622d','<div class="gg" id="krg" style="max-width:340px"></div>'),c=cells($('#krg'),9,3);let sc,end,cur=-1,t;
+const stop=()=>{clearInterval(t);t=0;c.forEach(x=>x.textContent='');cur=-1};
+const tick=()=>{if(G.P.hidden)return stop();const l=Math.ceil((end-Date.now())/1000);if(l<=0){stop();return G.m('Vaqt tugadi! Ochko: '+sc+' · Rekord: '+best('krt',sc))}if(cur>=0)c[cur].textContent='';cur=(cur+1+rn(8))%9;c[cur].textContent='🐭';c[cur].className='n';G.m('Ochko: '+sc+' · '+l+' s')};
+c.forEach((b,n)=>b.onclick=()=>{if(t&&n===cur&&b.textContent){sc++;b.textContent='💥'}});G.n.onclick=()=>{stop();sc=0;end=Date.now()+30000;t=setInterval(tick,750);tick()};G.P.addEventListener('opened',()=>{stop();G.m('«Yangi oʻyin» ni bosing')})}
+/* Reaksiya tezligi */
+{const G=game('grt','Reaksiya tezligi','Yashil boʻlishi bilan bosing','#d6453d','<div class="gg" id="rtg" style="max-width:320px"></div>'),b=cells($('#rtg'),1,1)[0];let t,t0,s=0;
+const set=(n,k,tx)=>{s=n;b.style.background=k;b.style.color='#fff';b.textContent=tx};
+const reset=()=>{clearTimeout(t);set(0,'#2b7fd1','Boshlash');G.m('Rekord: '+best('react')+' ms')};
+b.onpointerdown=()=>{if(s===0||s===3){set(1,'#e63946','Kuting…');t=setTimeout(()=>{t0=performance.now();set(2,'#16a34a','BOSING!')},1200+Math.random()*2800)}else if(s===1){clearTimeout(t);set(3,'#e0a030','Erta! Qayta')}else{const ms=Math.round(performance.now()-t0);set(3,'#2b7fd1',ms+' ms');G.m('Rekord: '+best('react',ms,1)+' ms')}};
+G.n.onclick=reset;G.P.addEventListener('opened',reset);reset()}
+})();
+</script>
+<script>
+(()=>{
+let ac=null,on=1;try{on=localStorage.getItem('fx_snd')!=='0'}catch(e){}
+const tone=(f,to,d,type,v,delay)=>{const t=ac.currentTime+(delay||0),o=ac.createOscillator(),g=ac.createGain();o.type=type;o.frequency.setValueAtTime(f,t);o.frequency.exponentialRampToValueAtTime(to,t+d);g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(g);g.connect(ac.destination);o.start(t);o.stop(t+d)};
+const S={click:()=>tone(620,380,.08,'triangle',.12),pop:()=>tone(300,760,.1,'sine',.14),open:()=>{tone(440,660,.1,'sine',.1);tone(660,990,.14,'sine',.09,.07)},close:()=>tone(560,250,.14,'sine',.1),eat:()=>{tone(520,1040,.09,'square',.07);tone(780,1560,.1,'square',.06,.07)},lose:()=>{tone(300,90,.45,'sawtooth',.1)}};
+const play=n=>{if(!on)return;try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();if(ac.state==='suspended')ac.resume();S[n]()}catch(e){}};
+window.FXSND=play;
+const b=document.createElement('button');b.type='button';b.id='fxsnd';b.style.cssText='position:fixed;left:14px;bottom:14px;z-index:9997;width:46px;height:46px;border-radius:50%;border:1px solid var(--line);background:var(--surf);font-size:20px;cursor:pointer;box-shadow:0 6px 18px var(--sh)';
+const show=()=>{b.textContent=on?'🔊':'🔇';b.setAttribute('aria-label',on?'Tovushni oʻchirish':'Tovushni yoqish')};show();
+b.onclick=()=>{on=!on;try{localStorage.setItem('fx_snd',on?'1':'0')}catch(e){}show();play('pop')};document.body.appendChild(b);
+addEventListener('click',e=>{const t=e.target.closest&&e.target.closest('button,a,.btn,.pc,.ac,.kb,.th,.bk');if(!t||t===b)return;
+ play(t.matches('[data-c],.fwx')?'close':t.matches('.pc,.ac,.rzc,.th,.bk')?'open':t.closest('.gg,.gp,.pt')?'pop':'click')},true);
 })();
 </script>
 </body>
