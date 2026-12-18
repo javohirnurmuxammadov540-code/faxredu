@@ -744,7 +744,7 @@ html #fw{left:8px;right:8px;width:auto;height:62vh;bottom:96px;min-width:0;resiz
 </div></section>
 </main>
 <div id="pa"></div>
-<footer class="wrap"><div class="glass ft" id="ft"><div style="margin-bottom:12px"><b>Adminga donat:</b> Sizning har bir donatingiz saytimizning rivojlanishiga va bundan ham ajoyib saytlar chiqishiga imkon boʻladi. <a href="https://t.me/faxredugadonat" target="_blank" rel="noopener">Donat qilish</a></div>© 2026 Faxr.edu · Savol va reklama uchun: <a href="https://t.me/nurmuhammadov_javohir" target="_blank" rel="noopener">@nurmuhammadov_javohir</a> · <a href="https://t.me/javohir_nurmuxammadov" target="_blank" rel="noopener">Telegram kanal</a></div></footer>
+<footer class="wrap"><div class="glass ft" id="ft"><div style="margin-bottom:12px"><b>Adminga donat:</b> Sizning har bir donatingiz saytimizning rivojlanishiga va bundan ham ajoyib saytlar chiqishiga imkon boʻladi. <a href="https://t.me/faxredugadonat" target="_blank" rel="noopener">Donat qilish</a></div>© 2026 Faxr.edu · Savol va Reklamaun: <a href="https://t.me/nurmuhammadov_javohir" target="_blank" rel="noopener">@nurmuhammadov_javohir</a> · <a href="https://t.me/javohir_nurmuxammadov" target="_blank" rel="noopener">Telegram kanal</a></div></footer>
 
 <script>
 window.FXI=(function(){const w=b=>'<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+b+'</svg>',g='var(--gold)';
@@ -4599,7 +4599,7 @@ let lf=null;ins.forEach(i=>i.addEventListener('focus',()=>lf=i));
 g('jfn').onchange=e=>{if(!e.target.value)return;if(!lf){g('jm').textContent='Avval katakni bosing';e.target.value='';return}const r=+lf.dataset.r,c=+lf.dataset.c;D[r][c]=e.target.value.replace(/#1/g,CL[c]+Math.max(1,r-3)).replace(/#5/g,CL[c]+Math.max(1,r)).replace(/#/g,CL[c]);e.target.value='';jsv();lf.value=dsp(r,c);jr()};
 g('jsm').onclick=()=>{if(!lf){g('jm').textContent='Avval katakni bosing';return}const r=+lf.dataset.r,c=+lf.dataset.c;let a=r;while(a>0&&D[a-1][c]!==''&&(String(D[a-1][c])[0]==='='||!isNaN(+String(D[a-1][c]).replace(',','.'))))a--;if(a===r){g('jm').textContent='Tepada raqamlar yoʻq';return}D[r][c]='=SUM('+CL[c]+(a+1)+':'+CL[c]+r+')';jsv();lf.value=dsp(r,c);jr()};
 /* ---- "Saytda nimalar bor" ---- */
-const hero=$('.hero');if(hero){const p=hero.querySelector('p');if(p)p.innerHTML='Faxr.edu — oʻqish, ish va rivojlanish uchun <b>bitta qulay joy</b>. Sertifikat va hujjat tayyorlang, kitob oʻqing va tinglang, dunyoni kashf eting, kasbingizga tayyorligingizni sinang. Hammasi <b>bepul</b>, roʻyxatdan oʻtmasdan, telefon va kompyuterda.';
+const hero=$('.hero');if(hero){const p=hero.querySelector('p');if(p)p.innerHTML='Faxr.edu — oʻqish, ish va rivojlanish uchun <b>bitta qulay joy</b>. Sertifikat va hujjat tayyorlang, kitob oʻqing va tinglang, dunyoni kashf eting, kasbingizga tayyorligingizni sinang.  roʻyxatdan oʻtmasdan, telefon va kompyuterda.';
  const pl=hero.querySelector('.pill');if(pl)pl.textContent='Bepul · Roʻyxatsiz · Telefon va kompyuterda';
  const N=s=>document.querySelectorAll(s).length,cards=[['Oʻyinlar','Savolli soʻz, xotira kartalari va tez hisob. Bilimingiz va diqqatingizni oʻynab sinang.','gp','#2e7d4f'],['Mutolaa','<b>'+N('#shelf1 .bk')+' ta PDF kitob</b> va <b>'+N('#shelf2 .bk')+' ta audio kitob</b>: oʻzbek va jahon adabiyoti, rivojlanish.','bk','#2f6f6a'],['Ofis','200 ta sertifikat shabloni, Word kabi hujjat muharriri, Excel kabi jadval va QR-kod yaratuvchi.','fo','#1d4ed8'],['Dunyoda nimalar bor','3D globus: davlat yoki shaharni bosing va tarixi, aholisi, mashhur insonlarini oʻqing.','gl','#0e7490'],['Menga mos kasb','<b>'+N('#kg .kb')+' ta kasb</b>. Kasbni tanlang, test yeching va unga qanchalik tayyor ekaningizni bilib oling.','cmp','#c2622d'],['Asboblar','Haqiqiy kalkulyator, lotin-kirill oʻgiruvchi, parol, rasm siqish, taymer va boshqalar.','tl','#6c4fb8']];
  const sec=document.createElement('section');sec.id='about';sec.innerHTML='<div class="wrap"><div class="hd" style="text-align:center"><h2>Saytda nimalar bor?</h2><p>Bosing va oʻsha boʻlimga oʻting</p></div><div class="ab">'+cards.map((c,i)=>'<button class="ac" data-i="'+i+'" style="--kc:'+c[3]+'"><i>'+FXI[c[2]]+'</i><div><h3>'+c[0]+'</h3><p>'+c[1]+'</p></div></button>').join('')+'</div></div>';hero.parentNode.insertBefore(sec,hero.nextSibling);
@@ -4813,7 +4813,7 @@ const old=$$('#tlt .all').filter(b=>b.textContent==='Hisoblagichlar'||b.textCont
 (function(){
 const R=document.documentElement,nl=document.querySelector('.nl'),th=document.getElementById('theme');if(!nl||!th)return;
 const V=a=>'--bg:'+a[0]+';--surf:'+a[1]+';--ink:'+a[2]+';--mute:'+a[3]+';--line:'+a[4]+';--acc:'+a[5]+';--gold:'+a[6];
-const PL=[['','Asosiy (yashil · oltin)','#2f6f6a','#b08d4a'],
+const PL=[['','Asosiy (binafsha rang · qora)','#6A0DAD', '#000000'],
 ['red','Qizil · Qora · Oq','#d41f2d','#16120f',['#f7f5f5','#ffffff','#16120f','#6f6a68','#e6dfdf','#d41f2d','#16120f'],['#0c0c0d','#18181a','#f5f5f5','#a3a3a8','#2b2b2f','#ff4452','#ffffff'],180],
 ['pink','Sariq · Pushti · Oq','#e8458b','#f2b705',['#fff7fa','#fffdfe','#3a2433','#8a6b7d','#f3d9e4','#e8458b','#e0a400'],['#1c1219','#271a23','#fde8f1','#c9a3b8','#43303c','#ff7ab3','#ffd23f'],150],
 ['blue','Koʻk · Oq','#1d5fd8','#38bdf8',['#f2f7ff','#ffffff','#12233f','#5b6b86','#dbe6f7','#1d5fd8','#0ea5e9'],['#0d1626','#15213a','#e8f0ff','#9db0d0','#26365a','#5aa2ff','#7dd3fc'],40],
@@ -4875,7 +4875,7 @@ window.FXP=(s,m)=>{const L=S.pers;if(m)m=m.replace(/Men yordamchingizman/g,'Men 
 const SK=[['Klassik',0,0,'#d6453d','','Salom, xoʻjayin! Yaxshi kayfiyatdamisiz?','Hmph. Nima kerak?'],['Qizil jasur','#d6453d','#ffd34d','#7a1f1f','horn','Jasur boʻlsam ham sizga mehribonman!','Gʻazabimni qoʻzgʻamang, xoʻjayin!'],['Pushti mushuk','#e8528c','#ffb3cf','#ff8fb8','cat','Miyov! Sizni juda yaxshi koʻraman!','Miyov... tirnoqlarim chiqmasdan tinchlaning!'],['Moviy ayiq','#2b7fd1','#cfe6ff','#2b7fd1','bear','Quchoqlashamizmi, xoʻjayin?','Grr! Ayiqni uygʻotmang!'],['Yashil niholcha','#2f9a6a','#b6f0c8','#1f7a56','sprout','Siz bilan birga oʻsyapman!','Suvsiz qoldirmang, tikanim bor!'],['Kichik qirol','#7a5fcf','#ffd34d','#5b3fb0','crown','Xoʻjayin, siz mening qirolimsiz!','Qirol bilan bunday gaplashmang!'],['Farishta','#7fc4ff','#fff2a8','#ffffff','halo','Sizga faqat yaxshilik tilayman!','Farishtaning ham sabri tugaydi!'],['Kitobxon','#8a6a3a','#f1d58f','#5b4426','glass','Bilim — eng katta boylik, xoʻjayin!','Avval savolni oʻqib chiqing!'],['Bantikli','#e0629a','#ffd0e1','#c43b7a','bow','Bugun juda chiroyli kun, xoʻjayin!','Bantikka tegmang!'],['Sportchi','#e0a030','#fff0c0','#b86a00','band','Birga mashq qilamizmi, xoʻjayin?','Tezroq! Vaqt ketyapti!']];
 const sk=()=>S.skin<10?SK[S.skin]:(S.custom[S.skin-10]||SK[0]);
 function applySkin(){S.skin=0;S.custom=[];S.name='Botcha';const k=sk();['--acc','--gold','--jk'].forEach((v,i)=>{const c=[k[1],k[2],k[3]][i];c?rb.style.setProperty(v,c):rb.style.removeProperty(v)});rb.dataset.acc=k[4]||''}
-function apply(){R.classList.toggle('winter',!!S.winter);R.classList.toggle('noanim',!S.anim);R.classList.toggle('nobooks',!S.books);R.classList.toggle('nogarland',!S.garland);applySkin();const p=$('.hero .pill');if(p){if(!p.dataset.o)p.dataset.o=p.textContent;p.textContent=S.winter?'Yangi yil bilan! · Bepul · Roʻyxatsiz':p.dataset.o}}
+function apply(){R.classList.toggle('winter',!!S.winter);R.classList.toggle('noanim',!S.anim);R.classList.toggle('nobooks',!S.books);R.classList.toggle('nogarland',!S.garland);applySkin();const p=$('.hero .pill');if(p){if(!p.dataset.o)p.dataset.o=p.textContent;p.textContent=S.winter?'Yangi yil bilan! · Foydali sahifalar · Roʻyxatsiz':p.dataset.o}}
 /* ---- qor, fizika, qor koptoklari ---- */
 const cv=document.createElement('canvas');cv.id='snow';document.body.appendChild(cv);const cx=cv.getContext('2d');
 let W=0,H=0,PL=new Float32Array(0),fl=[],balls=[],hold=null,tm=0,CW=4,MAXP=64;
@@ -6475,10 +6475,7 @@ const kstart=()=>{kd=mix(WD).slice(0,ROUNDS);kk=0;ks=0;gg('s').textContent='⭐ 
 --serif:"Inter Tight","SF Pro Display","Segoe UI Variable Display","Segoe UI",system-ui,-apple-system,sans-serif;--sans:"Inter","SF Pro Text","Segoe UI Variable Text","Segoe UI",system-ui,-apple-system,sans-serif}
 @media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0d0e12;--surf:#16181e;--ink:#f0f0f3;--mute:#9a9ea8;--line:#252830;--acc:#9aa2ff;--gold:#e0c27a;--sh:rgba(0,0,0,.6);--g1:#16181e;--g2:#16181e;--gb:#252830}}
 :root[data-theme="dark"]{--bg:#0d0e12;--surf:#16181e;--ink:#f0f0f3;--mute:#9a9ea8;--line:#252830;--acc:#9aa2ff;--gold:#e0c27a;--sh:rgba(0,0,0,.6);--g1:#16181e;--g2:#16181e;--gb:#252830}
-/* qish rejimida ham Bento ranglari (matn ko'rinmay qolish xatosi tuzatildi) */
-html.winter{--bg:#f1f0ec;--surf:#fbfaf7;--ink:#14161a;--mute:#6a6e75;--line:#e2e0d9;--acc:#4a52d6;--gold:#c9a24b;--sh:rgba(20,22,40,.22)}
-@media(prefers-color-scheme:dark){html.winter:not([data-theme="light"]){--bg:#0d0e12;--surf:#16181e;--ink:#f0f0f3;--mute:#9a9ea8;--line:#252830;--acc:#9aa2ff;--gold:#e0c27a;--sh:rgba(0,0,0,.6)}}
-html.winter[data-theme="dark"]{--bg:#0d0e12;--surf:#16181e;--ink:#f0f0f3;--mute:#9a9ea8;--line:#252830;--acc:#9aa2ff;--gold:#e0c27a;--sh:rgba(0,0,0,.6)}
+html.winter,html.winter[data-theme="dark"]{--bg:inherit}
 html body,html.winter body{background:var(--bg);color:var(--ink);-webkit-font-smoothing:antialiased;background-image:none}
 body::after{content:"";position:fixed;inset:-20% -10% auto auto;width:62vmax;height:62vmax;border-radius:50%;background:radial-gradient(circle,color-mix(in srgb,var(--acc) 16%,transparent),transparent 62%);pointer-events:none;z-index:0}
 h1,h2,h3{font-weight:700;letter-spacing:-.04em;line-height:1.02}
@@ -6540,37 +6537,6 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--acc);outline-off
 @media(max-width:900px){#mainp{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-areas:"a a" "b c" "d d" "e f" "g g" "h h"}.hero{padding:92px 0 40px}}
 @media(max-width:520px){.pc{min-height:170px;padding:20px}.pc h3{margin-top:78px}#mainp .pc:nth-child(1) h3,#mainp .pc:nth-child(7) h3{margin-top:110px}.hero h1{letter-spacing:-.055em}}
 .pc .go svg{display:none!important}.pc .go::before{content:'↗';font-size:22px;line-height:1;color:var(--bg);font-weight:600}.pc:hover .go{transform:scale(1.1) rotate(0)}
-
-/* ===== xatolarni tuzatish ===== */
-/* 1) reklama: hamma matn bir chiziqda, chapga tekis */
-.adi{text-align:left!important;padding:40px 32px 32px}
-.adi h2,.adi p{text-align:left!important;margin-left:0!important;margin-right:0!important}
-.adi p{max-width:62ch;margin-bottom:20px!important}
-.adb{justify-content:flex-start!important}
-.adtag{margin-bottom:14px}
-@media(max-width:600px){.adi{padding:34px 20px 24px}}
-/* 2) tugmalar: matn doim fonga qarama-qarshi rangda */
-.btn,.btn.tg,.btn.g,.btn.o{opacity:1}
-.btn{background:var(--ink)!important;color:var(--bg)!important}
-.btn.o{background:transparent!important;color:var(--ink)!important}
-.btn.g{background:var(--acc)!important;color:#fff!important}
-html:not(.xx) .btn.tg{background:color-mix(in srgb,var(--acc) 16%,var(--surf))!important;color:var(--acc)!important}
-html.winter .btn::after,html.winter .kb::after,html.winter .pc::after,html.winter header .glass::after{content:none!important}
-.pc::after{content:""!important}
-/* 3) footer: kontrast va bo'shliq */
-.ft{padding:32px 28px!important;background:var(--ink)!important;color:color-mix(in srgb,var(--bg) 78%,var(--ink))!important}
-.ft,.ft div,.ft b{color:inherit}
-.ft b,.ft a{color:var(--bg)!important}
-.ft>div:first-child{margin-bottom:14px!important;line-height:1.6}
-footer{margin-top:40px}
-/* 4) kartalar: xira soya/yaltiroq qatlam yo'q, hero yon bo'shlig'i */
-.pc::before{display:none!important}
-.pc h3,.pc p,.pc .go{text-shadow:none!important;transform:none!important}
-.pc .go{transform:none!important}
-.pc:hover .go{transform:scale(1.08)!important}
-.wrap.hero{padding-left:20px!important;padding-right:20px!important}
-@media(max-width:520px){.wrap.hero{padding-left:12px!important;padding-right:12px!important}}
-.ft{position:relative;z-index:2}
 </style>
 
 </body>
