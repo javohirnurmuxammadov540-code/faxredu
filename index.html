@@ -744,7 +744,7 @@ html #fw{left:8px;right:8px;width:auto;height:62vh;bottom:96px;min-width:0;resiz
 </div></section>
 </main>
 <div id="pa"></div>
-<footer class="wrap"><div class="glass ft" id="ft"><div style="margin-bottom:12px"><b>Adminga donat:</b> Sizning har bir donatingiz saytimizning rivojlanishiga va bundan ham ajoyib saytlar chiqishiga imkon boʻladi. <a href="https://t.me/faxredugadonat" target="_blank" rel="noopener">Donat qilish</a></div>© 2026 Faxr.edu · Savol va Reklamaun: <a href="https://t.me/nurmuhammadov_javohir" target="_blank" rel="noopener">@nurmuhammadov_javohir</a> · <a href="https://t.me/javohir_nurmuxammadov" target="_blank" rel="noopener">Telegram kanal</a></div></footer>
+<footer class="wrap"><div class="glass ft" id="ft"><div style="margin-bottom:12px"><b>Adminga donat:</b> Sizning har bir donatingiz saytimizning rivojlanishiga va bundan ham ajoyib saytlar chiqishiga imkon boʻladi. <a href="https://t.me/faxredugadonat" target="_blank" rel="noopener">Donat qilish</a></div>© 2026 Faxr.edu · Savol va reklama uchun: <a href="https://t.me/nurmuhammadov_javohir" target="_blank" rel="noopener">@nurmuhammadov_javohir</a> · <a href="https://t.me/javohir_nurmuxammadov" target="_blank" rel="noopener">Telegram kanal</a></div></footer>
 
 <script>
 window.FXI=(function(){const w=b=>'<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+b+'</svg>',g='var(--gold)';
@@ -6475,7 +6475,10 @@ const kstart=()=>{kd=mix(WD).slice(0,ROUNDS);kk=0;ks=0;gg('s').textContent='⭐ 
 --serif:"Inter Tight","SF Pro Display","Segoe UI Variable Display","Segoe UI",system-ui,-apple-system,sans-serif;--sans:"Inter","SF Pro Text","Segoe UI Variable Text","Segoe UI",system-ui,-apple-system,sans-serif}
 @media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0d0e12;--surf:#16181e;--ink:#f0f0f3;--mute:#9a9ea8;--line:#252830;--acc:#9aa2ff;--gold:#e0c27a;--sh:rgba(0,0,0,.6);--g1:#16181e;--g2:#16181e;--gb:#252830}}
 :root[data-theme="dark"]{--bg:#0d0e12;--surf:#16181e;--ink:#f0f0f3;--mute:#9a9ea8;--line:#252830;--acc:#9aa2ff;--gold:#e0c27a;--sh:rgba(0,0,0,.6);--g1:#16181e;--g2:#16181e;--gb:#252830}
-html.winter,html.winter[data-theme="dark"]{--bg:inherit}
+/* qish rejimida ham Bento ranglari (matn ko'rinmay qolish xatosi tuzatildi) */
+html.winter{--bg:#f1f0ec;--surf:#fbfaf7;--ink:#14161a;--mute:#6a6e75;--line:#e2e0d9;--acc:#4a52d6;--gold:#c9a24b;--sh:rgba(20,22,40,.22)}
+@media(prefers-color-scheme:dark){html.winter:not([data-theme="light"]){--bg:#0d0e12;--surf:#16181e;--ink:#f0f0f3;--mute:#9a9ea8;--line:#252830;--acc:#9aa2ff;--gold:#e0c27a;--sh:rgba(0,0,0,.6)}}
+html.winter[data-theme="dark"]{--bg:#0d0e12;--surf:#16181e;--ink:#f0f0f3;--mute:#9a9ea8;--line:#252830;--acc:#9aa2ff;--gold:#e0c27a;--sh:rgba(0,0,0,.6)}
 html body,html.winter body{background:var(--bg);color:var(--ink);-webkit-font-smoothing:antialiased;background-image:none}
 body::after{content:"";position:fixed;inset:-20% -10% auto auto;width:62vmax;height:62vmax;border-radius:50%;background:radial-gradient(circle,color-mix(in srgb,var(--acc) 16%,transparent),transparent 62%);pointer-events:none;z-index:0}
 h1,h2,h3{font-weight:700;letter-spacing:-.04em;line-height:1.02}
@@ -6537,6 +6540,37 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--acc);outline-off
 @media(max-width:900px){#mainp{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-areas:"a a" "b c" "d d" "e f" "g g" "h h"}.hero{padding:92px 0 40px}}
 @media(max-width:520px){.pc{min-height:170px;padding:20px}.pc h3{margin-top:78px}#mainp .pc:nth-child(1) h3,#mainp .pc:nth-child(7) h3{margin-top:110px}.hero h1{letter-spacing:-.055em}}
 .pc .go svg{display:none!important}.pc .go::before{content:'↗';font-size:22px;line-height:1;color:var(--bg);font-weight:600}.pc:hover .go{transform:scale(1.1) rotate(0)}
+
+/* ===== xatolarni tuzatish ===== */
+/* 1) reklama: hamma matn bir chiziqda, chapga tekis */
+.adi{text-align:left!important;padding:40px 32px 32px}
+.adi h2,.adi p{text-align:left!important;margin-left:0!important;margin-right:0!important}
+.adi p{max-width:62ch;margin-bottom:20px!important}
+.adb{justify-content:flex-start!important}
+.adtag{margin-bottom:14px}
+@media(max-width:600px){.adi{padding:34px 20px 24px}}
+/* 2) tugmalar: matn doim fonga qarama-qarshi rangda */
+.btn,.btn.tg,.btn.g,.btn.o{opacity:1}
+.btn{background:var(--ink)!important;color:var(--bg)!important}
+.btn.o{background:transparent!important;color:var(--ink)!important}
+.btn.g{background:var(--acc)!important;color:#fff!important}
+html:not(.xx) .btn.tg{background:color-mix(in srgb,var(--acc) 16%,var(--surf))!important;color:var(--acc)!important}
+html.winter .btn::after,html.winter .kb::after,html.winter .pc::after,html.winter header .glass::after{content:none!important}
+.pc::after{content:""!important}
+/* 3) footer: kontrast va bo'shliq */
+.ft{padding:32px 28px!important;background:var(--ink)!important;color:color-mix(in srgb,var(--bg) 78%,var(--ink))!important}
+.ft,.ft div,.ft b{color:inherit}
+.ft b,.ft a{color:var(--bg)!important}
+.ft>div:first-child{margin-bottom:14px!important;line-height:1.6}
+footer{margin-top:40px}
+/* 4) kartalar: xira soya/yaltiroq qatlam yo'q, hero yon bo'shlig'i */
+.pc::before{display:none!important}
+.pc h3,.pc p,.pc .go{text-shadow:none!important;transform:none!important}
+.pc .go{transform:none!important}
+.pc:hover .go{transform:scale(1.08)!important}
+.wrap.hero{padding-left:20px!important;padding-right:20px!important}
+@media(max-width:520px){.wrap.hero{padding-left:12px!important;padding-right:12px!important}}
+.ft{position:relative;z-index:2}
 </style>
 
 </body>
