@@ -2,7 +2,6 @@
 <html lang="uz">
 <head>
 <meta charset="utf-8">
-<script>try{var d=new URLSearchParams(location.hash.slice(1)).get('tgWebAppData');if(d)sessionStorage.setItem('fxInit',d)}catch(e){}</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Faxr.edu — sertifikatlar, kitoblar va audio kitoblar</title>
 <script>/** @license
@@ -6717,46 +6716,34 @@ new MutationObserver(fit).observe(document.getElementById('od')||document.body,{
 const inTG=()=>/tgWebApp/i.test(location.hash+location.search)||!!window.TelegramWebviewProxy||!!(window.Telegram&&window.Telegram.WebApp&&window.Telegram.WebApp.initData)||/Telegram/i.test(navigator.userAgent);
 window.FXTG={is:inTG};
 if(!inTG())return;
-/* BOT SERVERI MANZILI (HTTPS). Masalan: 'https://bot.saytingiz.uz'. Boʻsh boʻlsa eski usul ishlaydi */
-const UPLOAD_API='';
-let initData='';try{initData=(window.Telegram&&Telegram.WebApp&&Telegram.WebApp.initData)||sessionStorage.getItem('fxInit')||''}catch(e){}
-if(UPLOAD_API&&initData){
- const st=document.getElementById('slm'),vid=document.getElementById('slv');if(!st||!vid)return;
- const d=document.createElement('div');d.className='fxtgb';d.hidden=true;d.setAttribute('role','status');
- d.innerHTML='<b></b><progress max="1" value="0"></progress><button type="button" class="btn" hidden>🔁 Qayta yuborish</button>';
- vid.after(d);const[t,bar,again]=d.children;let cur=null,xhr=null;
- const fail=text=>{t.textContent='❌ '+text;bar.hidden=true;again.hidden=false};
- const send=f=>{if(xhr)xhr.abort();d.hidden=false;again.hidden=true;bar.hidden=false;bar.value=0;
-  if(f.size>50*1048576){fail('Video 50 MB dan katta. Rasmlar sonini yoki davomiylikni kamaytiring.');again.hidden=true;return}
-  const fd=new FormData();fd.append('init_data',initData);fd.append('width',f.meta.w);fd.append('height',f.meta.h);fd.append('duration',f.meta.d);fd.append('video',f,f.name);
-  const x=xhr=new XMLHttpRequest();x.open('POST',UPLOAD_API.replace(/\/+$/,'')+'/upload-video');x.timeout=600000;
-  x.upload.onprogress=e=>{if(!e.lengthComputable)return;const p=e.loaded/e.total;bar.value=p;t.textContent=p<1?'📤 Botga yuklanmoqda… '+Math.floor(p*100)+'%':'⏳ Telegramga joylanmoqda…'};
-  x.onload=()=>{let r={};try{r=JSON.parse(x.responseText)}catch(e){}
-   if(x.status===200&&r.ok){t.textContent='✅ Video botga yuborildi. Bot chatini oching.';bar.hidden=true}else fail(r.error||'Server xatosi ('+x.status+')')};
-  x.onerror=()=>fail('Serverga ulanib boʻlmadi. Internetni tekshiring.');x.ontimeout=()=>fail('Yuklash vaqti tugadi.');
-  t.textContent='📤 Botga yuklanmoqda…';x.send(fd)};
- again.onclick=()=>send(cur);
- new MutationObserver(()=>{const f=window.__slfile;if(!/Tayyor/.test(st.textContent)){d.hidden=true;return}
-  if(f&&f!==cur){cur=f;send(f)}else d.hidden=!cur}).observe(st,{childList:true,characterData:true,subtree:true});
- return}
-const box=document.querySelector('#sl .sl'),m=document.getElementById('slm');if(!box||!m)return;
-const post=(t,d)=>{try{if(window.TelegramWebviewProxy){TelegramWebviewProxy.postEvent(t,JSON.stringify(d));return true}}catch(e){}return false};
-/* Telegram ichida faylni saqlash: vaqtinchalik havolaga yuklab, Telegram yuklash oynasini ochamiz */
 const HOSTS=[
  async f=>{const d=new FormData();d.append('file',f);const r=await fetch('https://tmpfiles.org/api/v1/upload',{method:'POST',body:d});const j=await r.json();return String(j.data.url).replace('http://','https://').replace('tmpfiles.org/','tmpfiles.org/dl/')},
  async f=>{const d=new FormData();d.append('files[]',f);const r=await fetch('https://uguu.se/upload',{method:'POST',body:d});const j=await r.json();return j.files[0].url}];
-const upload=async f=>{let err;for(const h of HOSTS){try{const u=await h(f);if(/^https:\/\//.test(u))return u}catch(e){err=e}}throw err||new Error('upload')};
-const save=(url,name)=>{try{if(window.Telegram&&Telegram.WebApp&&Telegram.WebApp.downloadFile){Telegram.WebApp.downloadFile({url,file_name:name});return}}catch(e){}
- if(post('web_app_request_file_download',{url,file_name:name}))return;
- if(post('web_app_open_link',{url}))return;window.open(url,'_blank','noopener')};
-const b=document.createElement('div');b.className='fxtgb';b.hidden=true;b.setAttribute('role','note');
-b.innerHTML='<div><b>📥 Telegramga saqlash</b>Tugma videoni <u>faqat shu video</u> uchun 1 soatlik yopiq havolaga yuklaydi va Telegram yuklab olishni taklif qiladi. Havola 1 soatdan keyin oʻchadi.</div><button type="button" class="btn" id="fxtgs">📥 Videoni saqlash</button><small id="fxtgm"></small>';
-const v=document.getElementById('slv');(v||m).after(b);
-const msg=t=>document.getElementById('fxtgm').textContent=t;
-new MutationObserver(()=>{b.hidden=!(window.__slfile&&/Tayyor/.test(m.textContent))}).observe(m,{childList:true,characterData:true,subtree:true});
-document.getElementById('fxtgs').onclick=async e=>{const f=window.__slfile;if(!f)return;const btn=e.currentTarget;btn.disabled=true;msg('Yuklanmoqda… sahifani yopmang');
- try{const u=await upload(f);msg('Tayyor. Telegram yuklab olishni soʻraydi.');save(u,f.name)}catch(x){msg('Yuklab boʻlmadi (internet yoki xizmat band). Videoni yuqorida bosib ushlab turib «Saqlash»ni sinab koʻring yoki keyinroq urining.')}
- btn.disabled=false};
+const upload=async f=>{for(const h of HOSTS){try{const u=await h(f);if(/^https:\/\//.test(u))return u}catch(e){}}throw new Error('upload')};
+const toBot=data=>{const p={data};
+ if(window.TelegramWebviewProxy){TelegramWebviewProxy.postEvent('web_app_data_send',JSON.stringify(p));return true}
+ if(window.external&&'notify' in window.external){window.external.notify(JSON.stringify({eventType:'web_app_data_send',eventData:p}));return true}
+ if(window.parent!==window){window.parent.postMessage(JSON.stringify({eventType:'web_app_data_send',eventData:p}),'https://web.telegram.org');return true}
+ return false};
+/* saytdagi barcha yuklab olishlar botga yuboriladi */
+const d=document.createElement('div');d.className='fxtgb';d.hidden=true;d.setAttribute('role','status');
+d.style.cssText='position:fixed;left:12px;right:12px;bottom:12px;z-index:2147483647;background:var(--surf);color:var(--ink)';document.body.appendChild(d);
+let busy=false,timer=0;
+const show=(t,hide)=>{clearTimeout(timer);d.hidden=false;d.textContent=t;if(hide)timer=setTimeout(()=>d.hidden=true,6000)};
+const take=a=>{if(!a||!a.hasAttribute('download')||!/^(blob|data):/.test(a.href))return false;
+ if(busy)return true;busy=true;const name=a.getAttribute('download')||'fayl';
+ const got=fetch(a.href).then(r=>r.blob());show('📤 Fayl yuklanmoqda… sahifani yopmang');
+ (async()=>{try{const blob=await got;if(blob.size>50*1048576){show('❌ Fayl 50 MB dan katta.',true);busy=false;return}
+   const u=await upload(new File([blob],name,{type:blob.type}));const v=window.__slfile,m=v&&v.name===name&&v.meta||{};
+   show('✅ Faylingiz botga yuborildi. Faxr.edu botidan saqlab olishingiz mumkin. Ayrim sabablarga koʻra saytning oʻzidan saqlab ololmaysiz.');
+   setTimeout(()=>{if(!toBot(JSON.stringify({file:u,name,...m})))show('❌ Yuborilmadi. Botga /qr_video yuborib, pastdagi tugma orqali oching.',true);busy=false},2500)}
+  catch(x){busy=false;show('❌ Yuklab boʻlmadi. Internetni tekshirib, qayta bosing.',true)}})();
+ return true};
+document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('a[download]');if(a&&take(a))e.preventDefault()},true);
+/* sahifaga qoʻshilmagan havolalar (PDF, rasm va h.k.) */
+const P=HTMLAnchorElement.prototype,click=P.click,fire=P.dispatchEvent;
+P.click=function(){if(!this.isConnected&&take(this))return;return click.call(this)};
+P.dispatchEvent=function(e){if(e.type==='click'&&!this.isConnected&&take(this))return true;return fire.call(this,e)};
 })();
 </script>
 </body>
