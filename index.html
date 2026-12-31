@@ -6730,13 +6730,15 @@ const d=document.createElement('div');d.className='fxtgb';d.hidden=true;d.setAtt
 d.style.cssText='position:fixed;left:12px;right:12px;bottom:12px;z-index:2147483647;background:var(--surf);color:var(--ink)';document.body.appendChild(d);
 let busy=false,timer=0;
 const show=(t,hide)=>{clearTimeout(timer);d.hidden=false;d.textContent=t;if(hide)timer=setTimeout(()=>d.hidden=true,6000)};
+/* muvaffaqiyatli yuborilsa Telegram saytni yopadi; ochiq qolsa, demak yuborilmagan */
+const fail=()=>{busy=false;show('❌ Fayl botga yuborilmadi. Botga /qr_video yuboring va ekran pastidagi "Faxr.edu ga kirish" tugmasi orqali oching.')};
 const take=a=>{if(!a||!a.hasAttribute('download')||!/^(blob|data):/.test(a.href))return false;
  if(busy)return true;busy=true;const name=a.getAttribute('download')||'fayl';
  const got=fetch(a.href).then(r=>r.blob());show('📤 Fayl yuklanmoqda… sahifani yopmang');
  (async()=>{try{const blob=await got;if(blob.size>50*1048576){show('❌ Fayl 50 MB dan katta.',true);busy=false;return}
    const u=await upload(new File([blob],name,{type:blob.type}));const v=window.__slfile,m=v&&v.name===name&&v.meta||{};
-   show('✅ Faylingiz botga yuborildi. Faxr.edu botidan saqlab olishingiz mumkin. Ayrim sabablarga koʻra saytning oʻzidan saqlab ololmaysiz.');
-   setTimeout(()=>{if(!toBot(JSON.stringify({file:u,name,...m})))show('❌ Yuborilmadi. Botga /qr_video yuborib, pastdagi tugma orqali oching.',true);busy=false},2500)}
+   show('📤 Botga yuborilmoqda…');
+   setTimeout(()=>{if(!toBot(JSON.stringify({file:u,name,size:blob.size,...m})))return fail();setTimeout(fail,4000)},500)}
   catch(x){busy=false;show('❌ Yuklab boʻlmadi. Internetni tekshirib, qayta bosing.',true)}})();
  return true};
 document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('a[download]');if(a&&take(a))e.preventDefault()},true);
