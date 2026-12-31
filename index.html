@@ -2,6 +2,7 @@
 <html lang="uz">
 <head>
 <meta charset="utf-8">
+<script>try{var d=new URLSearchParams(location.hash.slice(1)).get('tgWebAppData');if(d)sessionStorage.setItem('fxInit',d)}catch(e){}</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Faxr.edu — sertifikatlar, kitoblar va audio kitoblar</title>
 <script>/** @license
@@ -6288,7 +6289,9 @@ const track=async T=>{const c=new OfflineAudioContext(2,Math.ceil(T*48000),48000
 const audioCfg=async()=>{if(!window.AudioEncoder)return null;for(const[codec,mux]of[['mp4a.40.2','aac'],['opus','opus']]){const c={codec,sampleRate:48000,numberOfChannels:2,bitrate:128000};try{if((await AudioEncoder.isConfigSupported(c)).supported)return{c,mux}}catch(e){}}return null};
 /* MP4: WebCodecs (tez va aniq), boʻlmasa MediaRecorder */
 const lib=()=>window.Mp4Muxer?Promise.resolve():new Promise((ok,no)=>{const s=document.createElement('script');s.src='https://cdn.jsdelivr.net/npm/mp4-muxer@5.1.3/build/mp4-muxer.min.js';s.onload=ok;s.onerror=()=>{s.remove();no()};document.head.appendChild(s)});
-const config=async(W,H)=>{if(!window.VideoEncoder)return null;const bitrate=W*H>1e6?12e6:7e6;for(const[codec,mux]of[['avc1.640028','avc'],['avc1.4d0028','avc'],['avc1.42002a','avc']]){const c={codec,width:W,height:H,bitrate,framerate:FPS};try{if((await VideoEncoder.isConfigSupported(c)).supported)return{c,mux}}catch(e){}}return null};
+/* bitreyt: tez yuklanadi va Telegram botning 50 MB chegarasiga sigʻadi */
+const vbr=(W,H)=>Math.round(Math.min(W*H>1e6?8e6:5e6,44*8*1048576/total()-2e5));
+const config=async(W,H)=>{if(!window.VideoEncoder)return null;const bitrate=vbr(W,H);for(const[codec,mux]of[['avc1.640028','avc'],['avc1.4d0028','avc'],['avc1.42002a','avc']]){const c={codec,width:W,height:H,bitrate,framerate:FPS};try{if((await VideoEncoder.isConfigSupported(c)).supported)return{c,mux}}catch(e){}}return null};
 const fast=async(cfg,n)=>{await lib();const M=window.Mp4Muxer,ac=await audioCfg();if(!ac)throw new Error('audio');const m=new M.Muxer({target:new M.ArrayBufferTarget(),video:{codec:cfg.mux,width:cv.width,height:cv.height},audio:{codec:ac.mux,numberOfChannels:2,sampleRate:48000},fastStart:'in-memory'});let err=null;
  const en=new VideoEncoder({output:(c,d)=>m.addVideoChunk(c,d),error:e=>err=e});en.configure(cfg.c);
  for(let i=0;i<n;i++){if(err)throw err;frame(cx,i/FPS);const vf=new VideoFrame(cv,{timestamp:i*1e6/FPS,duration:1e6/FPS});en.encode(vf,{keyFrame:i%60===0});vf.close();while(en.encodeQueueSize>8&&!err)await new Promise(r=>setTimeout(r,4));if(i%6===0){$('#slbar').value=i/n;await new Promise(r=>setTimeout(r))}}
@@ -6297,11 +6300,11 @@ const fast=async(cfg,n)=>{await lib();const M=window.Mp4Muxer,ac=await audioCfg(
  for(let o=0;o<buf.length;o+=4800){const len=Math.min(4800,buf.length-o),data=new Float32Array(len*2);data.set(buf.getChannelData(0).subarray(o,o+len));data.set(buf.getChannelData(1).subarray(o,o+len),len);const ad=new AudioData({format:'f32-planar',sampleRate:48000,numberOfFrames:len,numberOfChannels:2,timestamp:Math.round(o/48000*1e6),data});ae.encode(ad);ad.close()}
  await ae.flush();if(err)throw err;ae.close();m.finalize();return new Blob([m.target.buffer],{type:'video/mp4'})};
 const record=async()=>{const AC=window.AudioContext||window.webkitAudioContext,a=new AC(),buf=await track(total()),src=a.createBufferSource(),dest=a.createMediaStreamDestination();src.buffer=buf;src.connect(dest);await a.resume();return new Promise((ok,no)=>{const type=['video/mp4;codecs=avc1,mp4a.40.2','video/mp4','video/webm;codecs=vp9','video/webm'].find(t=>window.MediaRecorder&&MediaRecorder.isTypeSupported(t));if(!type||!cv.captureStream)return no(new Error('unsupported'));frame(cx,0);
- const r=new MediaRecorder(new MediaStream([...cv.captureStream(FPS).getVideoTracks(),...dest.stream.getAudioTracks()]),{mimeType:type,videoBitsPerSecond:8e6}),parts=[];r.ondataavailable=e=>parts.push(e.data);r.onstop=()=>ok(new Blob(parts,{type:type.split(';')[0]}));r.onerror=no;r.start();src.start();
+ const r=new MediaRecorder(new MediaStream([...cv.captureStream(FPS).getVideoTracks(),...dest.stream.getAudioTracks()]),{mimeType:type,videoBitsPerSecond:vbr(cv.width,cv.height)}),parts=[];r.ondataavailable=e=>parts.push(e.data);r.onstop=()=>ok(new Blob(parts,{type:type.split(';')[0]}));r.onerror=no;r.start();src.start();
  const t0=performance.now(),T=total(),go=()=>{const t=(performance.now()-t0)/1000;if(t>=T){r.stop();return}frame(cx,t);$('#slbar').value=t/T;setTimeout(go,1000/FPS)};go()}).finally(()=>a.close())};
 $('#slgo').onclick=async()=>{if(busy)return;if(!imgs.length)return msg('Avval rasm tanlang');busy=true;stop();resize();const btn=$('#slgo'),bar=$('#slbar');btn.disabled=true;bar.hidden=false;bar.value=0;['slv','sldl','slsh'].forEach(i=>$('#'+i).hidden=true);msg('Video tayyorlanmoqda… sahifani yopmang');
  try{let blob=null;const cfg=await config(cv.width,cv.height);if(cfg){try{blob=await fast(cfg,Math.round(total()*FPS))}catch(e){blob=null}}if(!blob)blob=await record();
-  const ext=blob.type.includes('mp4')?'mp4':'webm';if(url)URL.revokeObjectURL(url);url=URL.createObjectURL(blob);file=new File([blob],'slayd-shou.'+ext,{type:blob.type});window.__slfile=file;
+  const ext=blob.type.includes('mp4')?'mp4':'webm';if(url)URL.revokeObjectURL(url);url=URL.createObjectURL(blob);file=new File([blob],'slayd-shou.'+ext,{type:blob.type});window.__slfile=file;file.meta={w:cv.width,h:cv.height,d:Math.round(total())};
   const v=$('#slv');v.src=url;v.hidden=false;const a=$('#sldl');a.href=url;a.download=file.name;a.hidden=false;$('#slsh').hidden=!(navigator.canShare&&navigator.canShare({files:[file]}));
   msg('Tayyor: '+file.name+' · '+(blob.size/1048576).toFixed(1)+' MB'+(ext==='webm'?' · bu brauzer MP4 yarata olmaydi, Chrome yoki Safari’da oching':''))}
  catch(e){msg('Video yaratib boʻlmadi. Chrome brauzerining yangi versiyasida urinib koʻring.')}
@@ -6714,6 +6717,28 @@ new MutationObserver(fit).observe(document.getElementById('od')||document.body,{
 const inTG=()=>/tgWebApp/i.test(location.hash+location.search)||!!window.TelegramWebviewProxy||!!(window.Telegram&&window.Telegram.WebApp&&window.Telegram.WebApp.initData)||/Telegram/i.test(navigator.userAgent);
 window.FXTG={is:inTG};
 if(!inTG())return;
+/* BOT SERVERI MANZILI (HTTPS). Masalan: 'https://bot.saytingiz.uz'. Boʻsh boʻlsa eski usul ishlaydi */
+const UPLOAD_API='';
+let initData='';try{initData=(window.Telegram&&Telegram.WebApp&&Telegram.WebApp.initData)||sessionStorage.getItem('fxInit')||''}catch(e){}
+if(UPLOAD_API&&initData){
+ const st=document.getElementById('slm'),vid=document.getElementById('slv');if(!st||!vid)return;
+ const d=document.createElement('div');d.className='fxtgb';d.hidden=true;d.setAttribute('role','status');
+ d.innerHTML='<b></b><progress max="1" value="0"></progress><button type="button" class="btn" hidden>🔁 Qayta yuborish</button>';
+ vid.after(d);const[t,bar,again]=d.children;let cur=null,xhr=null;
+ const fail=text=>{t.textContent='❌ '+text;bar.hidden=true;again.hidden=false};
+ const send=f=>{if(xhr)xhr.abort();d.hidden=false;again.hidden=true;bar.hidden=false;bar.value=0;
+  if(f.size>50*1048576){fail('Video 50 MB dan katta. Rasmlar sonini yoki davomiylikni kamaytiring.');again.hidden=true;return}
+  const fd=new FormData();fd.append('init_data',initData);fd.append('width',f.meta.w);fd.append('height',f.meta.h);fd.append('duration',f.meta.d);fd.append('video',f,f.name);
+  const x=xhr=new XMLHttpRequest();x.open('POST',UPLOAD_API.replace(/\/+$/,'')+'/upload-video');x.timeout=600000;
+  x.upload.onprogress=e=>{if(!e.lengthComputable)return;const p=e.loaded/e.total;bar.value=p;t.textContent=p<1?'📤 Botga yuklanmoqda… '+Math.floor(p*100)+'%':'⏳ Telegramga joylanmoqda…'};
+  x.onload=()=>{let r={};try{r=JSON.parse(x.responseText)}catch(e){}
+   if(x.status===200&&r.ok){t.textContent='✅ Video botga yuborildi. Bot chatini oching.';bar.hidden=true}else fail(r.error||'Server xatosi ('+x.status+')')};
+  x.onerror=()=>fail('Serverga ulanib boʻlmadi. Internetni tekshiring.');x.ontimeout=()=>fail('Yuklash vaqti tugadi.');
+  t.textContent='📤 Botga yuklanmoqda…';x.send(fd)};
+ again.onclick=()=>send(cur);
+ new MutationObserver(()=>{const f=window.__slfile;if(!/Tayyor/.test(st.textContent)){d.hidden=true;return}
+  if(f&&f!==cur){cur=f;send(f)}else d.hidden=!cur}).observe(st,{childList:true,characterData:true,subtree:true});
+ return}
 const box=document.querySelector('#sl .sl'),m=document.getElementById('slm');if(!box||!m)return;
 const post=(t,d)=>{try{if(window.TelegramWebviewProxy){TelegramWebviewProxy.postEvent(t,JSON.stringify(d));return true}}catch(e){}return false};
 /* Telegram ichida faylni saqlash: vaqtinchalik havolaga yuklab, Telegram yuklash oynasini ochamiz */
